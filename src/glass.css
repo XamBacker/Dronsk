@@ -1,0 +1,117 @@
+/* Two read-only tablet viewports and one transparent Vitok input layer. */
+body.stereoMenu #fieldDesk #window[open][data-app],body.stereoMenu #mission[open]:not(.stereo) {
+ position:fixed!important;inset:0!important;margin:0!important;width:100vw!important;height:100vh!important;height:100dvh!important;
+ padding:0!important;border:0!important;max-width:none!important;max-height:none!important;border-radius:0!important;
+ display:block!important;box-shadow:none!important;transform:none!important;overflow:hidden!important
+}
+body.stereoMenu #stereoTablet{position:fixed;inset:0;pointer-events:none;z-index:499;background:#070d15;overflow:hidden;visibility:visible}
+#stereoTablet iframe{position:absolute;left:0;top:0;transform-origin:0 0;border:none;border-radius:24px;color-scheme:dark;display:block;pointer-events:none}
+body.stereoHTML #dronStereo{background:transparent!important}
+body.vrGlass{--tap:48px;--edge:9px;--pt:0px;--pl:0px;--pr:0px;--pb:0px;--ph:100vh;--pw:100vw}
+body.vrGlass #fieldDesk{--gutter:14px;--tile:62px;padding-top:10px;padding-bottom:18px}
+body.vrGlass #fieldDesk #shelf{width:auto;padding:0 12px;font-size:16px}
+body.vrGlass #fieldDesk #gesture,body.vrGlass #fieldDesk #fullTablet{display:none}
+body.vrGlass #fieldDesk #dock{grid-template-columns:repeat(3,minmax(0,1fr));gap:13px 10px;margin-bottom:12px}
+body.vrGlass #fieldDesk #dock .shortcut{font-size:17px}
+body.vrGlass #fieldDesk #missionKeys button{font-size:18px}
+body.vrGlass #fieldDesk #widgetPair{width:100%;margin:0;font-size:16px}
+body.vrGlass #fieldDesk .signal{font-size:16px}
+body.vrGlass #fieldDesk #window[open][data-app],body.vrGlass #mission[open]:not(.large){box-shadow:0 0 0 600px #080f24af;transition:none;animation:none}
+body.vrGlass #fieldDesk #window[data-app="market"] #pane{padding:7px 12px;overflow:hidden;display:flex;flex-direction:column;min-height:0}
+body.vrGlass #fieldDesk #window[data-app="market"] #pane .storeTools{gap:6px;min-height:46px;padding:0 0 6px;margin:0}
+body.vrGlass #fieldDesk #window[data-app="market"] #pane .shopTabs button{padding:0 4px;min-width:0;height:41px;font-size:14px}
+body.vrGlass #fieldDesk #window[data-app="market"] #pane .findProduct{flex:0 0 128px;display:flex;justify-content:space-between;align-items:center;font-size:15px;gap:3px;padding:0;border:0}
+body.vrGlass #fieldDesk #window[data-app="market"] #pane .findProduct button{height:41px;width:40px;padding:0;font-size:28px;border-radius:10px}
+body.vrGlass #fieldDesk #window[data-app="market"] .catalogGrid{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:minmax(0,1fr);flex:1;min-height:0}
+body.vrGlass #fieldDesk #window[data-app="market"] .listing:not([hidden]){display:grid;grid-template-rows:minmax(0,1fr) auto auto}
+body.vrGlass #fieldDesk #window[data-app="market"] .listing .packshot{min-height:0;height:100%;aspect-ratio:auto}
+body.vrGlass #fieldDesk #window[data-app="market"] .listingBody{font-size:17px;line-height:1.13}
+body.vrGlass #fieldDesk #window[data-app="market"] .variant{font-size:14px}
+body.vrGlass :is(#fieldDesk,#mission) button.vrFocus{outline:3px solid #ffc086!important;outline-offset:-3px;filter:brightness(1.13)}
+/* Reserve both navigation and content space at the fixed per-eye aspect ratio. */
+body.vrGlass #fieldDesk #window[data-app="market"] #pane .storeTools{flex-wrap:nowrap}
+body.vrGlass #fieldDesk #window[data-app="market"] #pane .shopTabs{flex:1 1 auto;min-width:0}
+body.vrGlass #fieldDesk #window[data-app="market"] #pane .shopTabs button{flex:1 1 auto}
+body.vrGlass #fieldDesk #window[data-app="market"] .availability{font-size:13px}
+body.vrGlass #fieldDesk #window[data-app="market"] #winBar button{font-size:16px}
+body.vrGlass #mission .leaderboard{grid-template-columns:1.15fr 1fr}
+body.vrGlass #mission:not(.stereo):not(.large) .bottom button{font-size:16px}
+body.vrGlass #mission:not(.stereo):not(.large) .stat3{font-size:15px}
+
+/* 952 × 952 per eye. Surface to the edges, information in the clear
+   circle. Header + footer are narrower than the rows at the equator. */
+#stereoTablet iframe{border-radius:0}
+body.vrGlass{--tap:52px;--edge:0px}
+body.vrGlass #fieldDesk{
+ display:grid;padding:179px 164px 172px;grid-template-areas:"status status" "face stock" "dock dock" "play play";
+ grid-template-columns:1fr 1fr;grid-template-rows:50px 178px 239px 58px;gap:19px 0
+}
+body.vrGlass #fieldDesk .statusline{width:432px;justify-self:center}
+body.vrGlass #fieldDesk .signal{font-size:20px}
+body.vrGlass #fieldDesk #shelf{font-size:20px;padding:0 15px;background:#11182a55;border:1px solid #ffffff36}
+body.vrGlass #fieldDesk #faceTime{margin:0;justify-self:center;gap:6px}
+body.vrGlass #fieldDesk #mainTime{font-size:92px}
+body.vrGlass #fieldDesk .dayline{font-size:20px}
+body.vrGlass #fieldDesk #widgetPair{width:300px;justify-self:start;gap:9px;font-size:19px}
+body.vrGlass #fieldDesk #widgetPair #stock{padding:10px 20px}
+body.vrGlass #fieldDesk #widgetPair #fpvBank{padding:12px 19px}
+body.vrGlass #fieldDesk #dock{--tile:78px;width:552px;margin:0;gap:17px 9px}
+body.vrGlass #fieldDesk #dock .shortcut{font-size:20px;gap:5px}
+body.vrGlass #fieldDesk #missionKeys{width:384px;max-width:none;justify-self:center;transform:translateX(-34px);gap:10px}
+body.vrGlass #fieldDesk #missionKeys button{font-size:20px;height:58px;padding:0 6px;flex:auto}
+body.vrGlass #fieldDesk #ranks{margin-right:86px;width:58px;height:58px;font-size:19px}
+body.vrGlass #fieldDesk #placeTag{display:none}
+body.vrGlass #fieldDesk #window[open][data-app],body.vrGlass #mission[open]:not(.large){
+ position:fixed;inset:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;box-shadow:none;
+ padding:0;border:0;border-radius:0;background:linear-gradient(150deg,#222c46,#101628);
+ display:flex;flex-direction:column;justify-content:center;align-items:center;font-size:20px;--tile:36px
+}
+body.vrGlass #fieldDesk #window[open] .winHead,
+body.vrGlass #fieldDesk #window[open] #winBar,body.vrGlass #mission[open]:not(.large) #captionRow{
+ width:528px;max-width:528px;padding:8px 9px;min-height:0;
+ background:none;border-radius:0;height:68px;flex:none
+}
+body.vrGlass #fieldDesk #window[open][data-app] #winBar button{font-size:19px}
+body.vrGlass #fieldDesk #window[open][data-app] #pane,body.vrGlass #mission[open]:not(.large) #mBody{
+ width:618px;max-width:618px;padding:13px 10px;overflow:hidden;flex:none;max-height:424px
+}
+body.vrGlass #fieldDesk #window:is([data-app="settings"],[data-app="master"]){--row:56px;--gap:10px}
+body.vrGlass #fieldDesk #window #pane .optionBoard .optionGroup button{font-size:17px}
+body.vrGlass #fieldDesk #window #pane .optionBoard .optionGroup button[data-go^="set-load-"]{font-size:15px}
+body.vrGlass #fieldDesk #window[open][data-app="market"] #pane{
+ height:418px;gap:5px;padding:8px 10px;background:none
+}
+body.vrGlass #fieldDesk #window[open][data-app="market"] .shopTabs button{font-size:17px;height:49px;flex:1;line-height:1.05}
+body.vrGlass #fieldDesk #window[open][data-app="market"] .findProduct{flex-basis:139px;font-size:17px}
+body.vrGlass #fieldDesk #window[open][data-app="market"] .findProduct button{height:49px;width:44px;background:var(--dmGradient);color:white}
+body.vrGlass #fieldDesk #window[open][data-app="market"] .findProduct button:disabled{background:var(--dmSoft);color:#beafca}
+body.vrGlass #fieldDesk #window[open][data-app="market"] button.vrFocus{outline-color:#ffdeff!important}
+body.vrGlass #fieldDesk #window[open][data-app="market"] .listingBody{font-size:20px;padding:7px 12px}
+body.vrGlass #fieldDesk #window[open][data-app="market"] .variant{font-size:16px;line-height:1.16}
+body.vrGlass #fieldDesk #window[open][data-app="market"] .availability{font-size:15px}
+body.vrGlass #fieldDesk #window[open][data-app="market"] .stockline .points{font-size:19px}
+body.vrGlass #fieldDesk #window[open][data-app="market"] .basketAction :is(.basketBtn,.soldBtn,.counter){font-size:18px}
+body.vrGlass #fieldDesk #window[open][data-app="market"] #winBar{height:87px;width:498px;flex-direction:column;gap:2px}
+body.vrGlass #fieldDesk #window[open][data-app="market"] .orderTools{width:100%;justify-content:space-between;gap:7px}
+body.vrGlass #fieldDesk #window[open][data-app="market"] #cartNote{font-size:16px}
+body.vrGlass #fieldDesk #window[open][data-app="mars"] #pane{height:420px;gap:8px;padding:9px;--mh:48px}
+body.vrGlass #fieldDesk #window[open][data-app="mars"] .marsThread{gap:7px;font-size:18px}
+body.vrGlass #fieldDesk #window[open][data-app="mars"] .marsMsg{line-height:1.19;padding:8px 14px;max-width:98%}
+body.vrGlass #fieldDesk #window[open][data-app="mars"] .marsBrief{font-size:19px;grid-template-columns:39% 1fr;padding:12px;gap:14px}
+body.vrGlass #fieldDesk #window[open][data-app="mars"] .marsBriefTitle{font-size:1.16em}
+body.vrGlass #fieldDesk #window[open][data-app="mars"] .marsBriefText{line-height:1.21}
+body.vrGlass #fieldDesk #window[open][data-app="mars"] .marsLinks button{font-size:18px}
+body.vrGlass #mission[open]:not(.large) #mBody{font-size:19px}
+body.vrGlass #mission[open]:not(.large) #mBody .bottom button{font-size:18px}
+body.vrGlass #mission[open]:not(.large) .leaderboard{font-size:17px;gap:12px}
+body.vrGlass #mission[open]:not(.large) .leaderboard .line{padding-block:5px}
+
+/* One full square per lens. Map and radial controls use the same origin. */
+body.vrGlass #mission[open].large:not(.stereo),
+body.vrGlass #mission[open].large:not(.stereo) :is(#mBody,.mapStage,.mapSheet,#planMap){
+ position:absolute;inset:0;width:100%;height:100%;max-width:none;max-height:none;
+ padding:0;margin:0;border:0;border-radius:0;transform:none;box-shadow:none
+}
+body.vrGlass #mission[open].large:not(.stereo) button.vrFocus{
+ color:#90ffd1;outline:none!important;filter:none
+}

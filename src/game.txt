@@ -1,0 +1,5 @@
+<div id="missionKeys" aria-label="Режим игры">
+<button id="goOps"><i data-ink="play"></i>Операция</button>
+<button id="goHunt">Свободная охота</button>
+</div>
+<button id="ranks" aria-label="Рейтинг и достижения" title="Рейтинг и достижения"><svg class="symbol" stroke="currentColor" fill="none" stroke-width="1.8" viewBox="0 0 24 24"><path d="M7 3h10v5c0 11-10 11-10 0ZM7 5H3q0 7 5 7m9-7h4q0 7-5 7M12 16v5m-5 0h10"/></svg></button>

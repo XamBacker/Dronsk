@@ -1,0 +1,136 @@
+/* One visual system for the tablet, mission sheets and the market. */
+:root{--surface15:#161d32;--tile15:#242e47;--dim15:#b9c3db;--line15:#ffffff22;--money15:#ffcb90;--focus15:#495978}
+#fieldDesk #deviceMeter{width:26px;height:14px;border:1.55px solid currentColor;border-radius:4px;padding:2px;position:relative;display:flex}
+#fieldDesk #deviceMeter:after{content:"";position:absolute;inset:3px -4px 3px auto;border-radius:0 2px 2px 0;width:2px;background:currentColor}
+#fieldDesk #deviceMeter>i{background:currentColor;width:var(--charge,0%);border-radius:1px}
+#fieldDesk #deviceMeter.charging{color:#91f9c0}
+#devicePercent{font-variant-numeric:tabular-nums}
+#fieldDesk #widgetPair{position:absolute;right:7.3%;top:15.5%;display:grid;gap:clamp(7px,1.3dvh,15px);width:clamp(315px,29vw,456px);font-size:clamp(14px,1.18vw,21px)}
+#fieldDesk #widgetPair button{width:100%;margin:0;inset:auto;transform:none;position:static;background:#151d33db;color:white;border:1px solid #ffffff2e;border-radius:1.14em;box-shadow:0 5px 25px #0f172823;font-size:inherit;line-height:1.1;transition:background .16s ease}
+#fieldDesk #widgetPair button:hover{background:#242d49f5}
+#fieldDesk #widgetPair #fpvBank{display:flex;align-items:center;gap:.55em;padding:.91em 1.1em;background:linear-gradient(112deg,#2c3345f7,#121a2ef2);border-color:#ffcb9066;font-weight:600}
+#fieldDesk #fpvBank i{color:var(--money15)}
+#fieldDesk #fpvBank strong{margin-left:auto;font-size:1.23em;font-variant-numeric:tabular-nums;color:var(--money15)}
+#fieldDesk #widgetPair #stock{padding:.96em 1.25em;display:block;grid-area:auto}
+#fieldDesk #widgetPair #supplies{margin:0 -.5em}
+#fieldDesk #widgetPair #fpvBank:hover{background:#26314a}
+#fieldDesk #window:is([data-app="bank"],[data-app="time"]){width:min(560px,96vw)}
+#window .wallet{display:grid;gap:.42em;justify-items:center;border-radius:16px;border:1px solid var(--line15);background:#ffffff08;padding:clamp(8px,2.4dvh,28px);font-size:clamp(13px,3.8dvh,18px)}
+#window .wallet strong{font:650 clamp(32px,8.5dvh,64px)/1.1 var(--font);letter-spacing:-.05em;color:var(--money15)}
+#window .wallet span:last-child{font-size:.87em;color:var(--dim15)}
+#window[data-app="bank"] #appBadge{display:grid;place-items:center;background:var(--tile15);color:var(--money15);border-radius:10px}
+#window[data-app="bank"] .note{font-size:.95em;text-align:center;line-height:1.4;margin:12px auto 0;color:var(--dim15);max-width:39ch}
+@media (max-width:1024px),(max-height:620px),(pointer:coarse){
+ #fieldDesk #widgetPair{position:static;inset:auto;grid-area:stock;align-self:center;justify-self:end;width:min(calc(100% - 6px),25em);font-size:clamp(12px,3.6dvh,18px);margin-inline-end:min(2%,10px)}
+ #fieldDesk #widgetPair #stock{padding:.73em 1.14em}
+ #fieldDesk #widgetPair #fpvBank{padding:.77em 1.05em}
+}
+@media (orientation:portrait){
+ #fieldDesk #widgetPair{margin:0;width:min(100%,410px);justify-self:center;gap:10px;font-size:clamp(13px,1.95dvh,17px)}
+}
+@media (max-height:360px){
+ #fieldDesk #widgetPair{gap:5px}
+ #fieldDesk #widgetPair #fpvBank{padding:.59em 1em}
+ #fieldDesk #widgetPair #stock{padding:.53em 1em}
+ #fieldDesk #window[data-app="bank"] #pane{padding-block:7px;overflow:hidden}
+ #fieldDesk #window[data-app="bank"] .note{font-size:13px;margin:6px auto}
+}
+/* Shared with the DM tile. Use a darker plum shade for secondary actions. */
+#fieldDesk{--dmGradient:linear-gradient(112deg,#dd008d,#ae04c1 54%,#7215d4)}
+#fieldDesk .face-market,#fieldDesk #window #winBar [data-go="market"]{background:var(--dmGradient);color:white}
+#fieldDesk #window[data-app="market"]{
+ --berry:#f1a4ff;--dmSoft:#382140;--dmLine:#9753a4;--paper:var(--surface15);--muted:var(--dim15);--ink:#f7f9ff;--line:var(--line15);
+ color-scheme:dark;box-shadow:0 14px 60px #01041688;border:1px solid #ffffff2b;background:var(--surface15)
+}
+#fieldDesk #window[data-app="market"] :is(.winHead,#winBar){background:#161c30;color:#f7f9ff;border-color:var(--line15)}
+#fieldDesk #window[data-app="market"] .winHead{border-bottom:1px solid var(--line15)}
+#fieldDesk #window[data-app="market"] .winHead h2{font-weight:620}
+#fieldDesk #window[data-app="market"] #topCredits{background:#ffffff0b;border-radius:10px;color:var(--money15);font-size:1em}
+#fieldDesk #window[data-app="market"] #pane{background:#131a2d;color:white;scrollbar-color:#586888 transparent}
+#fieldDesk #window[data-app="market"] #pane .shopTabs button{color:#f6ceff;background:var(--dmSoft)}
+#fieldDesk #window[data-app="market"] #pane .shopTabs [aria-pressed=true]{color:white;background:var(--dmGradient)}
+#fieldDesk #window[data-app="market"] #pane .findProduct{background:#ffffff0b;color:var(--dim15)}
+#fieldDesk #window[data-app="market"] .listing{background:var(--tile15);color:white;box-shadow:inset 0 0 0 1px var(--line15)}
+#fieldDesk #window[data-app="market"] .listing.chosen{box-shadow:inset 0 0 0 1.5px #df69e8}
+#fieldDesk #window[data-app="market"] .listing .packshot{background:radial-gradient(ellipse at 50% 40%,#edf0f6,#b6c3d6);border-radius:14px 14px 0 0}
+#fieldDesk #window[data-app="market"] .stockline{flex-wrap:wrap}
+#fieldDesk #window[data-app="market"] :is(.points,#cartTotal){color:var(--money15)}
+#fieldDesk #window[data-app="market"] :is(.basketBtn,.primary:enabled,.counter button:last-child:enabled){background:var(--dmGradient);color:white;box-shadow:inset 0 0 0 1px #ffaeff42}
+#fieldDesk #window[data-app="market"] :is(.counter,.counter button:first-child,.basketBtn[data-go^="dec-"],#closeWindow,.plain){background:var(--dmSoft);color:#f6ceff;box-shadow:inset 0 0 0 1px var(--dmLine)}
+#fieldDesk #window[data-app="market"] .plain{padding:0 .6em;border-radius:10px}
+#fieldDesk #window[data-app="market"] .counter output{color:white}
+#fieldDesk #window[data-app="market"] :is(.soldBtn,.primary:disabled,.counter button:disabled){background:#2a2438;color:#beafca;box-shadow:inset 0 0 0 1px #4b3b58}
+#fieldDesk #window[data-app="market"] :is(.sold .availability,#cartCount,.sold .points){color:#c3cee4}
+#fieldDesk #window[data-app="market"] #cartNote{color:#91ecd4}
+#fieldDesk #window[data-app="market"] #cartNote.short{color:#ffa99b}
+#fieldDesk #window[data-app="market"] button:enabled:hover,#fieldDesk #window #winBar [data-go="market"]:hover{filter:brightness(1.13)}
+#fieldDesk #window[data-app="market"] :focus-visible{outline-color:#ffdeff}
+#mission:not(.stereo){background:linear-gradient(144deg,#212940,#141a2e);border:1px solid #ffffff25;color:#f0f3ff}
+#mission:not(.stereo) .bottom button,#mission:not(.stereo) .pair button{font:600 .94em/1.1 var(--font);letter-spacing:-.018em;border-radius:11px}
+#mission:not(.stereo) .stat3{background:var(--tile15);border:1px solid #ffffff13;border-radius:10px}
+#mission:not(.stereo) .stat3 strong{font-variant-numeric:tabular-nums;white-space:nowrap}
+#mission:not(.stereo) #dismiss{display:flex;align-items:center;justify-content:center;line-height:1;font-family:var(--font);padding:0}
+#mission:not(.stereo) #dismiss.hide{display:none}
+/* Range dial. DOM targets and the drawn rings share one projection. */
+#mission.large:not(.stereo)[open]{
+ position:fixed;inset:0;box-sizing:border-box;display:block;margin:0;width:100vw;height:100vh;height:100dvh;
+ max-width:none;max-height:none;overflow:hidden;background:#1a2134;border:0;border-radius:0;padding:0
+}
+#mission.large:not(.stereo) :is(#mBody,.mapStage,.mapSheet,#planMap){
+ position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;max-height:none;max-width:none;overflow:hidden;border-radius:0
+}
+#mission.large:not(.stereo) #planMap{touch-action:none}
+#mission.large:not(.stereo) :is(.mapCard,.mapSwitch,.bottom,.pair,#captionRow){display:contents}
+#mission.large:not(.stereo) #missionStamp{display:none}
+#mission[open].large:not(.stereo) :is(button,h2,:where(.stats3),p){
+ position:absolute;left:calc(50% + var(--dial-x));top:calc(50% + var(--dial-y));transform:translate(-50%,-50%);z-index:2;
+ display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:var(--dial-w);height:var(--dial-h);
+ margin:0;padding:0;gap:0;min-height:0;border:0;box-shadow:none;background:none;
+ font:700 var(--dial-size)/1.07 var(--font);color:white;letter-spacing:-.02em;text-align:center;white-space:pre-line;
+ text-shadow:0 1px 2px #101919e6,0 0 2px #17202e;paint-order:stroke fill;
+ -webkit-text-stroke:.16em #13202bea
+}
+#mission.large:not(.stereo) :is(h2,.stats3,p){pointer-events:none}
+#mission.large:not(.stereo) button{pointer-events:auto;touch-action:manipulation;cursor:pointer}
+#mission.large:not(.stereo) #dismiss{font-size:0;font-weight:700;min-height:0;width:var(--dial-w);height:var(--dial-h);background:none;line-height:1}
+#mission.large:not(.stereo) #dismiss::after{content:"Назад";font-size:var(--dial-size);-webkit-text-stroke:.158em #13202bea}
+#mission[open].large:not(.stereo) button:is(.hot,.chosen){color:#ffdc8c}
+#mission.large:not(.stereo) button.chosen{text-decoration:underline;text-underline-offset:.2em}
+#mission[open].large:not(.stereo) button:disabled{opacity:1;color:#d1d6db;cursor:default}
+#mission.large:not(.stereo) :is(#dismiss,button):enabled:is(:hover,:focus-visible,.vrFocus){background:none;color:#90ffd1}
+#mission.large:not(.stereo) #mBody .stats3{display:none}
+#mission.large:not(.stereo) #mBody h2{font-size:var(--dial-size);margin:0!important}
+#mission.large:not(.stereo) #mBody p{margin:0!important}
+#mission.large:not(.stereo):is([data-screen="pause"],[data-screen="support"]) #missionTitle{
+ width:1px;height:1px;left:0;top:0;clip-path:inset(50%);white-space:nowrap;overflow:hidden
+}
+/* The map canvas draws the layer switch. Its button retains the action
+   name for assistive technology and is also mirrored for gaze selection. */
+#mission[open].large:not(.stereo) button[data-cmd="sat"]{
+ font-size:0;text-shadow:none;-webkit-text-stroke:0;border-radius:50%
+}
+#mission[open].large:not(.stereo) button[data-cmd="sat"]:enabled:is(:hover,:focus-visible,.vrFocus){
+ box-shadow:inset 0 0 0 2px #90ffd1
+}
+#mission.large:not(.stereo).bareMap :is(.mapCard,.mapSwitch button:not(.mapFocus),#captionRow){display:none}
+#fieldDesk #window .huntCaption{display:flex;align-items:center;justify-content:center;height:var(--row);color:var(--dim15)}
+#fieldDesk #window #pane .optionBoard button[data-go^="set-load-"]{position:relative;flex-direction:column;gap:0;line-height:1.04;font-size:clamp(11px,min(2.6dvh,2.4vw),15px);padding:1px 2px}
+#fieldDesk #window .optionBoard [data-go^="set-load-"]>.gearPhoto{height:55%;width:auto;max-width:62%;filter:none}
+#fieldDesk #window .optionBoard [data-go^="set-load-"]>.symbol{position:absolute;top:3px;right:4px}
+#fieldDesk #window #pane .optionBoard [data-go^="set-load-"]:disabled .gearPhoto{opacity:.63}
+#mission:not(.stereo) .bottom [data-cmd="reset"]:only-child{width:100%;flex:1}
+@media (max-width:460px){
+ #fieldDesk #window #pane .optionBoard .optionGroup button[data-go^="set-load-"]{font-size:clamp(10px,2.9vw,13px)}
+}
+
+#fieldDesk #fullTablet[hidden]{display:none}
+#fieldDesk #window #pane .optionBoard .optionGroup button[data-go^="set-load-"]>.gearPhoto{height:61%;max-width:90%}
+#fieldDesk #window[data-app="market"] .packshot.tone-load canvas[data-photo]{width:100%;height:100%}
+@media (min-width:800px) and (orientation:landscape) {
+ #fieldDesk #window #pane .optionBoard .optionGroup button[data-go^="set-load-"]{flex-direction:row;gap:3px;justify-content:center;padding-inline:1px;font-size:clamp(11px,1.3vw,15px)}
+ #fieldDesk #window #pane .optionBoard .optionGroup button[data-go^="set-load-"]>.gearPhoto{height:95%;width:33%;flex-shrink:0}
+ #fieldDesk #window #pane .optionBoard .optionGroup button[data-go^="set-load-"]>.symbol{width:10px;height:10px;top:3px;right:3px}
+}
+@media (max-height:335px) {
+ #fieldDesk #window #pane .optionBoard .optionGroup button[data-go^="set-load-"]>.gearPhoto{height:51%}
+}

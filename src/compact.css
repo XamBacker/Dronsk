@@ -1,0 +1,102 @@
+/* The command screens have bounded row counts. Size by available height, with a
+   permanent footer for the two main actions. Only the store is a scrolling list. */
+#fieldDesk #window:is([data-app="settings"],[data-app="master"]){
+ --row:clamp(35px,10.7dvh,58px);--gap:clamp(4px,1.3dvh,12px);
+ width:min(685px,calc(100vw - 20px));font-size:clamp(13px,3.8dvh,17px)
+}
+#fieldDesk #window:is([data-app="settings"],[data-app="master"]) #pane{
+ padding:var(--gap) clamp(9px,2.4vw,23px);display:grid;grid-template-rows:auto minmax(0,1fr);gap:var(--gap);overflow:visible
+}
+#window :is(.tabButtons,.optionGroup,.deskLinks,.shopTabs){display:flex;align-items:stretch;gap:6px;min-width:0}
+#window .optionBoard{display:grid;gap:var(--gap);align-content:start;min-width:0}
+#window .optionLine{display:grid;align-items:center;gap:7px;grid-template-columns:24% minmax(0,1fr);min-width:0}
+#window .optionLine strong{font-weight:550;letter-spacing:-.02em;color:#e3e7f2}
+#fieldDesk #window #pane :is(.optionBoard,.tabButtons) :is(button,output),#fieldDesk #window #pane .shopTabs button{
+ min-width:0;min-height:0;display:flex;justify-content:center;align-items:center;flex:1 1 0;gap:4px;
+ height:var(--row,42px);font:600 .94em/1.07 var(--font);padding:0 3px;border-radius:11px;
+ border:1px solid #ffffff20;background:#ffffff0b;letter-spacing:-.02em;white-space:normal;color:#e2e8fc
+}
+#fieldDesk #window #pane .optionBoard output{font-variant-numeric:tabular-nums;background:none;color:#ffd299;border:none}
+#fieldDesk #window #pane .optionBoard output.radioStatus{gap:7px;letter-spacing:0;border:1px solid #ffffff20;background:#050d1c30;color:#b5c1d9}
+#fieldDesk #window #pane .optionBoard output.radioStatus.ready{background:#60e5bc0f;border-color:#76dfbe55;color:#8ce5c9}
+#fieldDesk #window #pane .optionBoard .symbol{width:13px;height:13px;flex-shrink:0}
+#fieldDesk #window #pane .optionBoard button:disabled{opacity:1;color:#9da6c0;background:#050d1c30}
+#fieldDesk #window #pane .optionBoard button:is(.current,[aria-pressed=true]){
+ background:#ffc2871b;color:#ffd19b;border-color:#ffc287a8
+}
+#fieldDesk #window #pane .tabButtons button{border:0;background:#0b1121;color:#a6b0ca;font-size:1.04em}
+#fieldDesk #window #pane .tabButtons button.current{background:#465376;color:white}
+#fieldDesk #window #pane .deskLinks button{background:#47537455;color:white}
+#fieldDesk #window #pane :is(.optionBoard,.tabButtons) button:enabled:hover{border-color:#ffcd93;color:white;background:#465374}
+#fieldDesk #window #pane .optionBoard .ctrlHint{margin:0;padding:4px;font-size:.95em}
+#fieldDesk #window[data-app="market"] #pane .storeTools{display:flex;gap:8px;align-items:center;justify-content:space-between}
+#fieldDesk #window[data-app="market"] #pane .shopTabs{flex:1;max-width:595px;gap:5px}
+#fieldDesk #window[data-app="market"] #pane .shopTabs button{color:#592d71;background:#ebe3f2;height:38px;font-size:14px}
+#fieldDesk #window[data-app="market"] #pane .shopTabs [aria-pressed=true]{color:white;background:#930ed7}
+#fieldDesk #window[data-app="market"] .storeTools [hidden],#fieldDesk #window[data-app="market"] [data-sku][hidden]{display:none}
+#fieldDesk #window[data-app="market"] .storeTools .findProduct{flex:0 1 24%;min-width:86px}
+#mission .leaderboard{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+#mission:has(.leaderboard){width:min(870px,96vw)}
+#mission .leaderboard :is(h2,h3){margin:0 0 7px;font-size:1.12em;color:white}
+#mission .leaderboard .line{font-size:.92em;line-height:1.16;padding-block:clamp(4px,1.15dvh,10px)}
+#mission .leaderboard .line strong{white-space:nowrap;flex-shrink:0}
+#mission.large:not(.stereo) .spread>div:first-child{overflow:visible;max-height:none}
+#mission:not(.stereo) #mBody{overflow:visible}
+#mission:not(.stereo) .bottom{position:static;background:none;box-shadow:none}
+#mission:not(.stereo) .stat3{display:flex;flex-direction:row;align-items:baseline;justify-content:space-between;gap:3px}
+#mission:not(.stereo) .stat3 strong{font-size:1.04em}
+#mission:not(.stereo) .spread .muted:not(span){font-size:.88em}
+#mission.large:not(.stereo) .spread .carto canvas{cursor:default}
+#mission.large:not(.stereo) .spread:has([data-cmd=art]) canvas{cursor:crosshair}
+@media (max-width:565px) {
+ #fieldDesk #window[data-app="market"] #pane .storeTools{flex-wrap:wrap}
+ #fieldDesk #window[data-app="market"] #pane .shopTabs{flex:1 0 100%}
+ #fieldDesk #window[data-app="market"] #pane .shopTabs button{font-size:13px}
+ #fieldDesk #window[data-app="market"] #pane .storeTools .findProduct{flex:1;max-width:none}
+ #window .optionLine{grid-template-columns:1fr;gap:4px}
+ #window .optionLine strong{font-size:13px}
+ #window .optionGroup{gap:4px}
+ #fieldDesk #window #pane .optionBoard .optionGroup button{font-size:clamp(11px,3.4vw,15px)}
+ #window .optionGroup button:disabled .symbol{display:none!important}
+ #window .optionGroup:has([data-go="set-control-0"]){display:grid;grid-template-columns:1fr 1fr}
+ #mission .leaderboard{grid-template-columns:1fr;gap:12px}
+ #mission:not(.stereo) .bottom button{font-size:12px;flex-basis:0;padding-inline:3px}
+ #mission:not(.stereo) .stat3{font-size:12px}
+}
+@media (max-height:520px) {
+ #fieldDesk #window:is([data-app="settings"],[data-app="master"]){--row:clamp(28px,10.5dvh,45px);--gap:clamp(3px,1dvh,6px)}
+ #fieldDesk #window:is([data-app="settings"],[data-app="master"],[data-app="time"]) :is(.winHead,#winBar){
+  padding:2px 12px;min-height:0
+ }
+ #fieldDesk #window:is([data-app="settings"],[data-app="master"],[data-app="time"]) :is(.winHead,#winBar) button{
+  height:var(--row,34px);min-height:0;padding-block:0
+ }
+ #window .optionLine{grid-template-columns:22% minmax(0,1fr)}
+ #fieldDesk #window #pane .optionBoard .optionGroup button{font-size:clamp(11px,2.2vw,15px)}
+ #window .optionGroup:has([data-go="set-control-0"]){display:flex}
+ #mission:not(.stereo) .leaderboard{grid-template-columns:1fr 1fr;gap:12px}
+ #mission:not(.stereo) .leaderboard .line{padding-block:4px;gap:3px;font-size:12.5px}
+ #mission:not(.stereo) .leaderboard :is(h2,h3){font-size:15px!important;margin:0 0 4px}
+ #mission:not(.stereo) :is(p,.stats3,.bottom,.pair,h2){margin-block:4px!important}
+ #mission:not(.stereo) .bottom{padding:0}
+ #mission:not(.stereo) #mBody{padding-block:5px}
+ #mission:not(.stereo) .stat3{padding:5px 7px}
+ #mission:not(.stereo) .spread>div:first-child{gap:2px}
+ #mission:not(.stereo) .spread p{font-size:13px;line-height:1.19}
+ #mission:not(.stereo) .spread .muted:not(span){font-size:12px;line-height:1.2}
+ #mission:not(.stereo) #captionRow{padding-block:1px}
+ #mission:not(.stereo) #captionRow button{height:34px;width:34px;min-height:0}
+ #mission:not(.stereo) .spread .stat3{font-size:13px}
+ #mission:not(.stereo) #mBody .spread h2{font-size:18px}
+ #mission:not(.stereo) #mBody .spread .bottom button,#mission:not(.stereo) #mBody .spread .pair button{min-height:35px;font-size:13px;padding:2px 4px}
+}
+@media (max-height:350px){
+ #mission:not(.stereo) #mBody .spread>div:first-child{display:block}
+ #mission:not(.stereo) #mBody .spread.atlasOnly>div:first-child{display:none}
+ #mission:not(.stereo) #mBody .spread .bottom button,#mission:not(.stereo) #mBody .spread .pair button{min-height:32px}
+ #mission:not(.stereo) #mBody .spread .stat3{padding:4px}
+}
+@media (max-width:565px) and (min-height:521px) and (max-height:680px){
+ #fieldDesk #window:is([data-app="settings"],[data-app="master"]){--row:40px;--gap:5px}
+ #mission:not(.stereo) #mBody .spread:not(.atlasOnly){grid-template-rows:42% 1fr}
+}

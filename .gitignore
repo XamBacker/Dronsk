@@ -1,0 +1,50 @@
+# macOS, editor and tool caches
+.DS_Store
+._*
+.idea/
+.vscode/
+node_modules/
+__pycache__/
+*.log
+*.tmp
+*.swp
+*.bak
+
+# Local-only signing material and build configuration
+.env
+.env.*
+!.env.example
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.pem
+*.key
+local.properties
+keystore.properties
+key.properties
+.gradle/
+
+# Reproducible outputs and local QA runs
+/Dronsk.html
+/src/Dronsk.html
+/src/road-layout.jpg
+/src/android/build/
+/src/android/app/build/
+/src/android/app/src/main/assets/index.html
+/logs/
+/QA/
+/Video/
+/*.zip
+*.apk
+*.aab
+*.apks
+*.idsig
+
+# Local release notes, copies of src files and high-resolution reference assets
+/Dronsk-History.md
+/Assault-AI.md
+/PHONE.md
+/Dronsk-Phone.command
+/Dronsk-Icon.png
+/Cards/

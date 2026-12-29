@@ -1,0 +1,21 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace = 'ru.vitok.fpv'
+    compileSdk = 36
+
+    defaultConfig {
+        applicationId = 'ru.vitok.fpv'
+        minSdk = 26
+        targetSdk = 36
+        versionCode = 85
+        versionName = '0.60.6'
+    }
+
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_11
+        targetCompatibility = JavaVersion.VERSION_11
+    }
+}

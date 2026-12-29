@@ -1,0 +1,396 @@
+/* Six apps on desktop or in landscape, two rows on a narrow portrait tablet. */
+#fieldDesk #dock{grid-template-columns:repeat(6,minmax(0,1fr))}
+#fieldDesk #dock .shortcut:nth-child(n){grid-column:auto}
+#fieldDesk #dock .shortcut>span:last-child{white-space:nowrap;letter-spacing:-.02em}
+@media (max-width:1024px),(max-height:620px),(pointer:coarse){
+ #fieldDesk #dock{width:min(100%,930px,185dvh)}
+ #fieldDesk #dock .shortcut{font-size:clamp(10px,min(1.95vw,3.15vh),15px)}
+}
+@media (orientation:portrait) and (max-width:650px){
+ #fieldDesk #dock{width:min(100%,455px);grid-template-columns:repeat(3,minmax(0,1fr));row-gap:min(1.6dvh,12px)}
+ #fieldDesk #dock .shortcut{font-size:clamp(11px,3vw,15px)}
+}
+.face-mars{background:#2d1720}
+#fieldDesk #marsCount{position:absolute;z-index:2;right:-12%;top:-10%;min-width:1.55em;line-height:1.55em;text-align:center;padding:0 .31em;font-size:clamp(12px,calc(var(--tile)*.25),23px);border-radius:1em;font-weight:750;background:#fff2e8;color:#9c301a;box-shadow:0 0 0 2px #cf431e,0 2px 6px #14081050;text-shadow:none;font-variant-numeric:tabular-nums}
+#fieldDesk #marsCount[hidden]{display:none}
+/* One coordinate unit per 1/800th of the useful disk. The stereo iframe
+   has 76 px of reserve per side inside its 952 px square. The main stereo
+   document only hosts the iframe pair and must keep its own hit layer. */
+body.tablet:not(.stereoMenu) #fieldDesk #window[open][data-app="mars"]{
+ --mu:min(1.25px,calc(var(--pw,100vw)/800),calc(var(--ph,100vh)/800));
+ --tile:calc(44 * var(--mu));--msGlow:#ffae7e;--msDim:#efc9b9;--msRule:#ffcea431;
+ position:fixed;inset:0;width:100vw;max-width:none;height:100vh;height:100dvh;
+ max-height:none;margin:0;padding:0;border:none;border-radius:0;box-shadow:none;
+ color:#fff6ee;color-scheme:dark;font:500 clamp(10px,calc(26 * var(--mu)),max(11px,calc(23 * var(--mu))))/1.21 var(--font);
+ background:radial-gradient(ellipse at 60% 5%,#90371d33,transparent 60%),
+  linear-gradient(190deg,#301619ae,#180f14b8);text-shadow:0 1px 5px #1c030b3d;
+ -webkit-text-size-adjust:100%;text-size-adjust:100%
+}
+body.tablet:not(.stereoMenu) #fieldDesk #window[data-app="mars"]::backdrop{
+ background:#190d1685;-webkit-backdrop-filter:blur(15px);backdrop-filter:blur(15px)
+}
+body.tablet.vrGlass:not(.stereoMenu) #fieldDesk #window[open][data-app="mars"]{--mu:1px}
+body.tablet:not(.stereoMenu) #fieldDesk #window[open][data-app="mars"]::before{
+ content:"";position:absolute;inset:0;pointer-events:none;opacity:.72;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='175' height='156' fill='none' stroke='%23bc795b' stroke-opacity='.115' stroke-width='1.5' stroke-linejoin='round'%3E%3Cg transform='rotate(-25 32 35)'%3E%3Ccircle cx='32' cy='35' r='11'/%3E%3Cellipse cx='32' cy='35' rx='19' ry='3.7'/%3E%3C/g%3E%3Cpath d='M85 9l2 5 5 2-5 2-2 5-2-5-5-2 5-2ZM120 39l30-8-12 27-4-10-14-9zm14 9 16-17M45 109q0-12 13-12t13 12-15 11l-9 4 2-7q-4-3-4-8zM93 60l3 6 6 1-4 5 2 7-7-3-6 3 2-7-4-5 6-1zM125 117l6 2 3 6 3-6 6-2-6-3-3-6-3 6zM10 80h8m-4-4v8m79 52h8m-4-4v8m58-58h8m-4-4v8'/%3E%3C/svg%3E")
+}
+body.tablet:not(.stereoMenu) #fieldDesk #window[open][data-app="mars"] .winHead,
+body.tablet:not(.stereoMenu) #fieldDesk #window[open][data-app="mars"] :is(#pane,#winBar){
+ position:absolute;left:calc(50% + (var(--pl,0px) - var(--pr,0px))/2);
+ top:calc(50% + (var(--pt,0px) - var(--pb,0px))/2 + var(--msY) * var(--mu));
+ transform:translate(-50%,-50%);flex:none;width:calc(var(--msW) * var(--mu));height:calc(var(--msH) * var(--mu));
+ max-width:none;max-height:none;min-height:0;min-width:0;overflow:visible;
+ display:flex;align-items:center;justify-content:center;flex-wrap:nowrap;gap:0;
+ margin:0;padding:0;border:0;border-radius:0;background:none;color:inherit
+}
+#window[data-app="mars"] .winHead{--msY:-346;--msW:211;--msH:64;z-index:2}
+#window[data-app="mars"] #pane{--msY:0;--msW:800;--msH:800}
+#window[data-app="mars"] #winBar{--msY:341;--msW:190;--msH:69;z-index:2}
+#fieldDesk #window[data-app="mars"] #windowTitle{
+ font-size:calc(24 * var(--mu));font-weight:780;letter-spacing:.04em;margin:0 2em 0 .34em;line-height:1;flex:none
+}
+#fieldDesk #window[data-app="mars"] button{
+ display:flex;align-items:center;justify-content:center;min-height:0;min-width:0;
+ margin:0;padding:0;border-radius:99em;background:#76433272;
+ color:#fff6ed;box-shadow:inset 0 0 0 1px var(--msRule);line-height:1.1;white-space:nowrap;
+ transition:background .12s,box-shadow .12s
+}
+#fieldDesk #window[data-app="mars"] :is(#windowTitle,#appBadge){position:relative;z-index:1;pointer-events:none}
+#fieldDesk #window[data-app="mars"] #closeWindow{
+ position:absolute;inset:0;width:100%;height:100%;padding-right:7%;
+ justify-content:flex-end;color:var(--msDim);background:#6f33223d;font-size:1em
+}
+#fieldDesk #window[data-app="mars"] #closeWindow .symbol{width:1.2em;height:1.2em}
+#window .msChannels,#window .msArea,#window .msActions{
+ position:absolute;left:50%;transform:translate(-50%,-50%);display:flex;align-items:center;justify-content:center
+}
+#window .msChannels{top:20.625%;width:68.75%;height:12.5%;gap:.9%}
+#fieldDesk #window #pane .msRow{
+ position:relative;flex:1;flex-direction:column;gap:.22em;height:100%;border-radius:.91em;
+ background:transparent;box-shadow:none
+}
+#fieldDesk #window #pane .msRow[aria-pressed=true]{
+ background:linear-gradient(143deg,#dd6c3e6e,#b03a2360);box-shadow:inset 0 0 0 1px #ffae83b0,0 2px 6px #20061024
+}
+#window .msPortrait{
+ flex:none;display:inline-grid;place-items:center;width:calc(52 * var(--mu));height:calc(52 * var(--mu));
+ color:#fff8ed;background:linear-gradient(150deg,#fff1ce40,transparent 58%,#120c242d),var(--disc);
+ border-radius:50%;box-shadow:inset 0 0 0 1px #ffcfb22a,0 1px 5px #1502043d;
+ font-size:1em;font-weight:740;letter-spacing:-.03em
+}
+#fieldDesk #window #pane .msName{letter-spacing:-.03em;font-size:max(7.1px,calc(17 * var(--mu)));font-weight:550}
+#fieldDesk #window #pane .msSeal{position:absolute;top:48%;left:58%;width:20%;height:20%;flex:none;display:block}
+#window .msBadge{
+ position:absolute;left:60%;top:6%;border-radius:1em;
+ display:grid;place-items:center;min-width:1.55em;height:1.55em;padding:0 .25em;
+ background:#cb4219;color:white;font-size:.74em;font-weight:700;box-shadow:inset 0 0 0 1px #ffbf91b0
+}
+#window .msArea{top:50%;width:71%;height:43%;flex-direction:column;align-items:flex-start;gap:.46em}
+#window .msMsg,#window .msCard,#window .msEmpty{
+ max-width:94%;padding:.46em .78em;background:#553329cc;border-radius:.98em .98em .98em .26em;
+ box-shadow:inset 0 0 0 1px #ffceb020,0 4px 12px #16050824;overflow-wrap:anywhere;line-height:1.23
+}
+#window .msMsg.out{
+ align-self:flex-end;background:linear-gradient(124deg,#a74325e6,#873521de);border-radius:.98em .98em .26em .98em
+}
+#window .msMeta{
+ display:flex;align-items:center;justify-content:space-between;font-size:.81em;color:var(--msGlow);
+ gap:.8em;margin-bottom:.3em;white-space:nowrap
+}
+#window .msMeta time{font-size:.92em;color:var(--msDim);font-variant-numeric:tabular-nums}
+#window .out .msMeta,#window .out .msMeta time{color:#ffdcc4}
+#window .msQuote{border-left:2px solid #e47344;padding-left:.6em;color:#ecc3ac;font-size:.77em;margin-bottom:.34em}
+#window .msEmpty{margin:auto;display:grid;place-items:center;gap:.25em;padding:1em 2em;border-radius:1.24em;color:var(--msDim)}
+#window .msEmpty strong{font-size:1.18em;color:#fff4ea}
+#window .msEmpty .msPortrait{margin-bottom:.35em;width:3.18em;height:3.18em;font-size:1.22em}
+#window .msEmpty>span:last-child{margin-top:.5em;color:#ffe9de;font-size:.82em}
+#window .msCard{
+ width:100%;max-width:none;display:grid;grid-template-rows:auto auto;gap:.55em;
+ padding:.68em .79em .76em;border-radius:1.08em;background:#4f2e26bd
+}
+#window .msLead{display:flex;align-items:center;gap:.84em;font-size:.92em}
+#window .msLead img{
+ display:block;flex:none;width:35%;height:calc(115 * var(--mu));border-radius:.7em;
+ background:#2c1f1d;object-fit:cover
+}
+#window .msLead strong{display:block;font-size:1.06em;letter-spacing:-.012em}
+#window .msNumber{font-size:.8em;color:var(--msDim);font-variant-numeric:tabular-nums}
+#window .msStatus{display:block;color:var(--msGlow);font-size:.84em;margin-top:.18em}
+#window .msCopy{font-size:.96em}
+#fieldDesk #window #pane .msNav{
+ position:absolute;top:50%;transform:translate(-50%,-50%);height:9.75%;width:9.75%;
+ font-size:2em;font-weight:400;padding-bottom:.12em
+}
+#window .msNav.prev{left:6.375%}
+#window .msNav.next{left:93.625%}
+#fieldDesk #window #pane .msNav:disabled{opacity:.33}
+#window .msActions{top:78.375%;width:66.5%;height:8.125%;gap:1%}
+#fieldDesk #window #pane .msActions button{
+ width:calc(var(--span) * var(--mu));height:100%;font-size:.8em;font-weight:610;letter-spacing:-.018em;
+ color:#ffe7d7;background:#7d4232a8
+}
+#fieldDesk #window[data-app="mars"] #winBar .msJump,#fieldDesk #window #pane .msActions .msSummary{
+ background:linear-gradient(120deg,#db592bde,#af311ecd);box-shadow:inset 0 0 0 1px #ffa9835c
+}
+body.tablet #fieldDesk #window[open][data-app="mars"] #winBar .msJump{width:100%;height:100%;font-size:.92em;font-weight:650}
+#window .msPage{color:var(--msDim);font-size:.88em;font-weight:550;white-space:nowrap;font-variant-numeric:tabular-nums}
+#fieldDesk #window[open][data-app="mars"] button:enabled:is(:hover,:active,.vrFocus){
+ background:#a74929eb;box-shadow:inset 0 0 0 2px #ffc294ab;color:white
+}
+#fieldDesk #window[open][data-app="mars"] button:is(:focus-visible,.vrFocus){outline:2px solid #ffc390!important;outline-offset:-2px}
+@media (max-width:472px),(max-height:472px){
+ #window .msMsg{max-width:98%;line-height:1.16;padding:.43em .65em}
+ #window .msMeta{margin-bottom:.25em}
+ #window .msQuote{margin-bottom:.21em}
+ #window .msCard{gap:.44em;padding:.5em .67em .59em;line-height:1.16}
+ #window .msLead{gap:.54em}
+ #window .msArea{gap:.31em}
+ #fieldDesk #window #pane .msActions{height:9.5%}
+ #fieldDesk #window #pane .msActions button{font-size:.79em}
+}
+
+body.tablet:not(.stereoMenu) #fieldDesk #window[open][data-app="mars"] #pane::before{
+ content:"";position:absolute;inset:1%;pointer-events:none;
+ background:linear-gradient(180deg,#672e21dd,#51261dd9 10.9%,#ffb08d61 11%,#291815de 11.2%,#211618ea);
+ border-radius:calc(32 * var(--mu));border:1px solid #ffbb9666;
+ box-shadow:0 16px 42px #12060a6e,inset 0 1px #fff1
+}
+#window[data-app="mars"] :is(.msChannels,.msArea){isolation:isolate}
+#window[data-app="mars"] :is(.msChannels,.msArea)::before{
+ content:"";position:absolute;z-index:-1;pointer-events:none;inset:calc(-8 * var(--mu)) calc(-11 * var(--mu));
+ border-radius:calc(23 * var(--mu));border:1px solid #ffb58540;background:#65362545
+}
+#window[data-app="mars"] .msArea::before{
+ background:linear-gradient(150deg,#1c1013b0,#361e19ba);inset:calc(-3 * var(--mu)) calc(-10 * var(--mu))
+}
+
+/* Dronsk 0.43.1. The top strip and original hit rectangles remain in the lenses. */
+body.tablet:not(.stereoMenu) #fieldDesk #window[open][data-app="mars"]{
+ --msGlow:#ff9468;--msDim:#cfae9e;--msRule:#ffb08d22;--msAccent:#ff8251;
+ --msRail:#261919;--msChat:#170f10;--msBubble:#422a24;--msActive:#553026;
+ background:radial-gradient(ellipse at 32% 10%,#89332136,transparent 58%),linear-gradient(170deg,#2413177a,#150c12b0);
+ text-shadow:none
+}
+body.tablet:not(.stereoMenu) #fieldDesk #window[open][data-app="mars"]::before{display:none}
+body.tablet:not(.stereoMenu) #fieldDesk #window[open][data-app="mars"] #pane::before{
+ border:1px solid #ffbc9b45;border-radius:calc(30 * var(--mu));
+ background:linear-gradient(180deg,#301a18 0%,#261818 26%,#191011 26.2%,#180f10 87%,#231617 87.2%);
+ box-shadow:0 20px 60px #1406096e
+}
+#window[data-app="mars"] :is(.msChannels,.msArea)::before{display:none}
+#window[data-app="mars"] :is(.msExcerpt,.msThreadHead,.msTime){display:none}
+#fieldDesk #window[data-app="mars"] #closeWindow{
+ color:#ffb18b;background:#ffb3810b;box-shadow:inset 0 0 0 1px #ffae883d
+}
+#fieldDesk #window[open][data-app="mars"] #pane .msRow{
+ background:none;box-shadow:none;border-radius:calc(18 * var(--mu));color:#d9bdb2
+}
+#fieldDesk #window[open][data-app="mars"] #pane .msRow[aria-pressed=true]{
+ background:var(--msActive);color:#fff7f1;box-shadow:inset 0 -2px #fa7b4b
+}
+#fieldDesk #window[open][data-app="mars"] #pane .msRow[data-unread=true]{color:white}
+#fieldDesk #window[open][data-app="mars"] #pane .msRow[data-unread=true] .msName{font-weight:750}
+#window[data-app="mars"] .msPortrait{
+ background:linear-gradient(147deg,#ffd7ad35,#ffffff00 53%,#1c08133e),var(--disc);
+ box-shadow:inset 0 0 0 1px #ffebe022;letter-spacing:-.04em
+}
+#window[data-app="mars"] .msBadge{
+ color:#2b1009;background:#ff9061;box-shadow:0 0 0 2px var(--msRail);font-weight:740
+}
+#window[data-app="mars"] .msMsg{
+ background:var(--msBubble);box-shadow:none;border-radius:1.04em 1.04em 1.04em .28em;
+ line-height:1.21;letter-spacing:-.006em
+}
+#window[data-app="mars"] .msMsg.out{
+ background:linear-gradient(116deg,#b34b2b,#a83620);border-radius:1.04em 1.04em .28em 1.04em
+}
+#window[data-app="mars"] .msMeta{color:#ffb692;line-height:1.05}
+#window[data-app="mars"] .msMeta time{color:#d6b8a9}
+#window[data-app="mars"] .out .msMeta,#window[data-app="mars"] .out .msMeta time{color:#ffe7d7}
+#window[data-app="mars"] .msCard{
+ background:#36221f;border-radius:1em 1em 1em .3em;box-shadow:inset 0 0 0 1px #fbb29216
+}
+#window[data-app="mars"] .msLead img{border-radius:.65em;object-fit:cover}
+#window[data-app="mars"] .msNumber,#window[data-app="mars"] .msPage{color:#d7ad9b}
+#window[data-app="mars"] .msEmpty{background:none;box-shadow:none;color:var(--msDim)}
+#fieldDesk #window[open][data-app="mars"] #pane .msNav{
+ color:#ffaf86;background:#f9ae8c12;box-shadow:inset 0 0 0 1px #ffb59520
+}
+#fieldDesk #window[open][data-app="mars"] #winBar .msJump,
+#fieldDesk #window[open][data-app="mars"] #pane .msActions .msSummary{
+ background:linear-gradient(125deg,#c34624,#98301b);color:white;box-shadow:none
+}
+#fieldDesk #window[open][data-app="mars"] :is(#pane,#winBar) button:enabled:is(:hover,.vrFocus,:focus-visible){
+ background:#733625;color:white;box-shadow:inset 0 0 0 1px #ffab84
+}
+#fieldDesk #window[open][data-app="mars"] #pane .msRow:enabled:is(:hover,.vrFocus,:focus-visible){
+ background:#663323;color:white
+}
+/* The chat list in wide, flat windows uses the existing five contact buttons.
+   Grid rows, the message and the paging controls never share hit areas. */
+@media (min-width:620px) and (min-aspect-ratio:5/4) {
+ body.tablet:not(.vrGlass):not(.stereoMenu) #fieldDesk #window[open][data-app="mars"]{
+  --canvas:min(calc(var(--pw,100vw) * .955),calc(1350 * var(--mu)));
+  --rail:34%;--divider:#ffc7a51d;--barH:calc(112 * var(--mu));
+  --paneY:calc(50% + (var(--pt,0px) - var(--pb,0px))/2);
+  --paneX:calc(50% + (var(--pl,0px) - var(--pr,0px))/2)
+ }
+ body.tablet:not(.vrGlass):not(.stereoMenu) #fieldDesk #window[open][data-app="mars"] #pane{
+  width:var(--canvas);height:calc(762 * var(--mu));top:var(--paneY);left:var(--paneX);
+  border-radius:calc(29 * var(--mu));overflow:hidden;
+  background:linear-gradient(to right,var(--msRail) 0 var(--rail),var(--msChat) var(--rail) 100%);
+  border:1px solid #ee9b713b;box-shadow:0 24px 60px #10080766;isolation:isolate
+ }
+ body.tablet:not(.vrGlass):not(.stereoMenu) #fieldDesk #window[open][data-app="mars"] #pane::before{
+  inset:0 auto 0 0;width:var(--rail);background:none;box-shadow:none;
+  border:0;border-right:1px solid var(--divider);border-radius:0;box-sizing:border-box
+ }
+ body.tablet:not(.vrGlass):not(.stereoMenu) #fieldDesk #window[open][data-app="mars"] .winHead{
+  left:var(--paneX);top:calc(var(--paneY) - 325 * var(--mu));height:var(--barH);
+  padding:0 calc(28 * var(--mu));width:var(--canvas);justify-content:flex-start;
+  box-shadow:inset 0 -1px var(--divider);pointer-events:none;--tile:calc(56 * var(--mu))
+ }
+ body.tablet:not(.vrGlass) #fieldDesk #window[open][data-app="mars"] #windowTitle{
+  margin:0 0 0 calc(16 * var(--mu));font-size:calc(31 * var(--mu));letter-spacing:.025em
+ }
+ body.tablet:not(.vrGlass) #fieldDesk #window[open][data-app="mars"] #closeWindow{
+  inset:50% calc(21 * var(--mu)) auto auto;transform:translateY(-50%);pointer-events:auto;
+  width:calc(76 * var(--mu));height:calc(76 * var(--mu));justify-content:center;padding:0;
+  background:#ffbe9110;box-shadow:none;font-size:calc(29 * var(--mu))
+ }
+ body.tablet:not(.vrGlass) #fieldDesk #window[open][data-app="mars"] .msChannels{
+  display:grid;left:0;top:var(--barH);bottom:0;transform:none;width:var(--rail);height:auto;
+  grid-template-rows:repeat(5,minmax(0,1fr));grid-template-columns:minmax(0,1fr);gap:0;align-items:stretch;
+  padding:calc(9 * var(--mu)) 0
+ }
+ body.tablet:not(.vrGlass) #fieldDesk #window[open][data-app="mars"] #pane .msRow{
+  display:grid;width:100%;height:auto;min-width:0;justify-content:start;align-items:center;
+  text-align:left;padding:0 calc(19 * var(--mu));column-gap:calc(15 * var(--mu));row-gap:calc(6 * var(--mu));
+  grid-template-columns:calc(75 * var(--mu)) minmax(0,1fr) auto;grid-template-rows:1fr 1fr;
+  border-radius:0;box-shadow:none;background:transparent
+ }
+ body.tablet:not(.vrGlass) #fieldDesk #window[open][data-app="mars"] #pane .msRow[aria-pressed=true]{
+  background:#503029;box-shadow:inset 3px 0 #f57749
+ }
+ body.tablet:not(.vrGlass) #fieldDesk #window[open][data-app="mars"] #pane .msRow:is(:hover,:focus-visible){
+  background:#5d3229
+ }
+ body.tablet:not(.vrGlass) #window[data-app="mars"] .msRow .msPortrait{
+  grid-column:1;grid-row:1/3;width:calc(75 * var(--mu));height:calc(75 * var(--mu));font-size:calc(29 * var(--mu))
+ }
+ body.tablet:not(.vrGlass) #fieldDesk #window[open][data-app="mars"] #pane .msName{
+  grid-column:2;grid-row:1;align-self:end;min-width:0;max-width:100%;color:#fff5ee;
+  line-height:1.14;font-size:calc(26 * var(--mu));font-weight:670;letter-spacing:-.023em;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;justify-self:start
+ }
+ body.tablet:not(.vrGlass) #fieldDesk #window[open][data-app="mars"] #pane .msSeal{
+  left:calc(70 * var(--mu));top:calc(50% + 13 * var(--mu));width:calc(26 * var(--mu));height:calc(26 * var(--mu));
+  border-radius:50%;background:#291813;box-shadow:0 0 0 1px #291813
+ }
+ body.tablet:not(.vrGlass) #window[data-app="mars"] .msTime{
+  display:block;grid-column:3;grid-row:1;align-self:end;justify-self:end;
+  color:#c1998b;font-size:calc(20 * var(--mu));line-height:1.22;font-variant-numeric:tabular-nums
+ }
+ body.tablet:not(.vrGlass) #window[data-app="mars"] .msExcerpt{
+  display:block;grid-column:2/4;grid-row:2;align-self:start;max-width:100%;min-width:0;white-space:nowrap;
+  overflow:hidden;text-overflow:ellipsis;font-size:calc(22 * var(--mu));font-weight:450;
+  color:#c9a99d;letter-spacing:-.01em;line-height:1.25
+ }
+ body.tablet:not(.vrGlass) #window[data-app="mars"] .msRow[data-unread=true] .msExcerpt{
+  color:#fff1e9;font-weight:600;grid-column:2
+ }
+ body.tablet:not(.vrGlass) #window[data-app="mars"] .msBadge{
+  grid-column:3;grid-row:2;position:static;align-self:start;justify-self:end;box-shadow:none;
+  font-size:calc(19 * var(--mu));margin-top:calc(-4 * var(--mu))
+ }
+ body.tablet:not(.vrGlass) #window[data-app="mars"] .msThreadHead{
+  position:absolute;display:flex;align-items:center;gap:calc(16 * var(--mu));top:0;left:var(--rail);
+  right:calc(100 * var(--mu));height:var(--barH);padding:0 calc(30 * var(--mu));text-align:left
+ }
+ body.tablet:not(.vrGlass) #window[data-app="mars"] .msThreadHead>.msPortrait{
+  width:calc(65 * var(--mu));height:calc(65 * var(--mu));font-size:calc(25 * var(--mu))
+ }
+ body.tablet:not(.vrGlass) #window[data-app="mars"] .msThreadHead strong{
+  display:block;font-size:calc(29 * var(--mu));line-height:1.2;font-weight:710
+ }
+ body.tablet:not(.vrGlass) #window[data-app="mars"] .msThreadHead small{
+  display:block;font-size:calc(21 * var(--mu));color:var(--msDim);margin-top:.2em
+ }
+ body.tablet:not(.vrGlass) #window[data-app="mars"] .msArea{
+  left:67%;top:46.5%;width:51%;height:57%;font-size:calc(23.2 * var(--mu));gap:.64em;justify-content:center
+ }
+ body.tablet:not(.vrGlass) #window[data-app="mars"] .msMsg{max-width:94%;padding:.54em .82em}
+ body.tablet:not(.vrGlass) #window[data-app="mars"] .msCard{width:98%;max-width:calc(640 * var(--mu));align-self:center}
+ body.tablet:not(.vrGlass) #window[data-app="mars"] .msLead img{height:calc(146 * var(--mu))}
+ body.tablet:not(.vrGlass) #window[data-app="mars"] .msLead strong{font-size:1.22em}
+ body.tablet:not(.vrGlass) #window[data-app="mars"] .msCopy{line-height:1.3}
+ body.tablet:not(.vrGlass) #fieldDesk #window[open][data-app="mars"] #pane .msNav{
+  top:46.5%;height:calc(65 * var(--mu));width:calc(65 * var(--mu));font-size:calc(41 * var(--mu))
+ }
+ body.tablet:not(.vrGlass) #window[data-app="mars"] .msNav.prev{left:37.7%}
+ body.tablet:not(.vrGlass) #window[data-app="mars"] .msNav.next{left:96.3%}
+ body.tablet:not(.vrGlass) #window[data-app="mars"] .msActions{left:67%;top:81%;width:62%;height:9%}
+ body.tablet:not(.vrGlass):not(.stereoMenu) #fieldDesk #window[open][data-app="mars"] #winBar{
+  top:calc(var(--paneY) + 323 * var(--mu));left:calc(var(--paneX) + var(--canvas) * .17)
+ }
+}
+
+@media (max-height:412px),(max-width:412px){
+ #window[data-app="mars"] .msMsg{line-height:1.15;padding:.38em .6em}
+ #window[data-app="mars"] .msMeta{font-size:.77em}
+}
+
+body.tablet:not(.stereoMenu) #fieldDesk #window[open][data-app="mars"] #pane .msRow .msPortrait{flex-shrink:0}
+body.tablet.vrGlass:not(.stereoMenu) #fieldDesk #window[open][data-app="mars"] #pane{
+ width:800px;height:800px;padding:0;gap:0;overflow:visible
+}
+body.tablet.vrGlass:not(.stereoMenu) #fieldDesk #window[open][data-app="mars"] .msMsg{max-width:96%;font-size:22px}
+
+/* Dronsk 0.44. The two districts and one report fit inside the lens.
+   Reserve the original bottom row for map links and paging. */
+#window[data-app="mars"] .msPortrait img{
+ display:block;width:100%;height:100%;border-radius:50%;object-fit:cover
+}
+#window[data-app="mars"] .msMeta .msPortrait{
+ width:2.1em;height:2.1em;font-size:1em
+}
+#window[data-app="mars"] .msMeta strong{margin-right:auto;min-width:0}
+#window[data-app="mars"] .msMsg{position:relative}
+#window[data-app="mars"] .msMsg[data-rows]{
+ width:100%;max-width:100%;padding:.55em .82em .72em
+}
+#window[data-app="mars"] .msRows{
+ font-size:calc(21 * var(--mu));line-height:1.28;font-variant-numeric:tabular-nums
+}
+#window[data-app="mars"] .msDistrict{
+ display:block;color:#ffb692;font-size:.97em;margin-top:.18em
+}
+#window[data-app="mars"] .msEntry{
+ display:flex;align-items:baseline;justify-content:space-between;gap:.22em
+}
+#window[data-app="mars"] .msEntry b{font:inherit;letter-spacing:inherit;font-weight:620;white-space:nowrap}
+#window[data-app="mars"] .msEntry span{text-align:right;color:#e5c4b3}
+#window[data-app="mars"] .out .msEntry span{color:#ffede3;margin-left:auto}
+#window[data-app="mars"] .msAck{
+ position:absolute;bottom:-.74em;right:1em;line-height:1;padding:.19em .43em;
+ border-radius:1em;border:1px solid #ffd8bd38;background:#4e2c21
+}
+
+/* Each reported position is its own link, in the message itself. */
+#fieldDesk #window[open][data-app="mars"] #pane .msRows .msPin{
+ width:100%;margin:.045em 0;min-height:1.42em;padding:0 .28em;gap:.22em;
+ font:inherit;line-height:1.23;letter-spacing:-.018em;justify-content:space-between;
+ border:0;border-radius:.38em;background:#1a080c40;color:#fff4ea;box-shadow:none
+}
+#fieldDesk #window[open][data-app="mars"] #pane .msPin span{
+ font-weight:650;color:#ffcf9c;text-decoration:underline;text-underline-offset:.14em;
+ text-decoration-color:#ffcf9c88;font-variant-numeric:tabular-nums
+}
+#fieldDesk #window[open][data-app="mars"] #pane .msRows .msPin:enabled:is(:hover,.vrFocus,:focus-visible){
+ box-shadow:inset 0 0 0 1px #ffbd89;background:#753920
+}
+
+#fieldDesk #window[data-app="mars"] #appBadge .msProfile{
+ display:block;width:var(--tile);height:var(--tile);object-fit:cover;
+ border-radius:50%;box-shadow:0 0 0 1px #ffbd9966,0 2px 6px #16090742
+}

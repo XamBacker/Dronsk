@@ -1,0 +1,16 @@
+/* A canvas in the current dialog stays in the WebView's active top layer. */
+#dronStereo{position:fixed;inset:0;display:block;width:100vw;height:100vh;height:100dvh;background:#080e18;z-index:500;touch-action:none;overscroll-behavior:none;user-select:none;cursor:none}
+#dronStereo[hidden]{display:none}
+body.stereoMenu{overflow:hidden;background:#080e18}
+body.stereoMenu :is(#mission,#fieldDesk #window)[open]{position:fixed;inset:0;display:block;max-height:none;max-width:none;height:100vh;height:100dvh;width:100vw;border:none;border-radius:0;padding:0;margin:0;overflow:hidden;background:#080e18;transform:none;box-shadow:none}
+body.stereoMenu :is(#mission,#fieldDesk #window)[open]>*:not(#dronStereo):not(#stereoTablet){visibility:hidden;pointer-events:none}
+body.stereoMenu #fieldDesk #skyline{visibility:hidden}
+body.stereoMenu #fieldDesk #skyline *{animation-play-state:paused!important}
+body.stereoMenu #play button,#play.vr button{display:none!important}
+#play.vr{background:#010204}
+#play.vr canvas{width:var(--viewWidth,100%);height:var(--viewHeight,100%);left:50%;top:var(--viewMid,50%);transform:translate(-50%,-50%)}
+#play.cinematic button{display:none!important}
+/* Calibration defines the attention zone. No lens mask on the scene. */
+body.stereoMenu #stereoTablet{background:#141c2f}
+/* The confirmation has room for a third line in each eye. */
+body.vrGlass #mission #mBody:has([data-cmd="confirmStrike"]) > p{font-size:17px!important;line-height:1.28}

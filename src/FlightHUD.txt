@@ -1,0 +1,48 @@
+  function block(x,y,w,h,active=true){
+    if(w<=0)return;
+    c.lineWidth=1.6;c.strokeStyle='#09090b';c.strokeRect(x,y,w,h);
+    c.fillStyle=active?'#fff':'#ffffff49';c.fillRect(x,y,w,h)
+  }
+  function flightHUD(s){
+    const p=s.pos,dist=Math.round(Math.hypot(p.x-s.origin.x,p.z-s.origin.z));
+    if(s.clock)text(s.clock,0,-186,15,snow,700);
+    const slots=s.slots===7?7:5;
+    c.save();c.translate(slots===7?-153:-147,-155);
+    if(slots===7)c.scale(.7,.7);
+    if(s.assault){drone(30,0,lime);text("∞",70,0,33,snow,800)}
+    else for(let i=0;i<slots;i++)drone(i*25,0,i<s.lives?lime:'#527174');
+    c.restore();
+    text(s.balance==null?String(s.score).padStart(4,'0'):s.balance,0,-153,22,snow,800,'center',64);
+    line([39,-162,62,-162,62,-148,39,-148,39,-162],snow);
+    block(64,-158,2.5,6);block(42,-159,17*s.battery/s.capacity,8);
+    text(batteryTime(s)+' с',92,-154,19,snow,800,'center',40);
+    for(let i=0;i<5;i++)block(126+i*6,-146-(5+i*3),4,5+i*3,i<Math.ceil((1-s.grain)*5));
+    for(let i of [-1,1]){
+      line([i*181,-54,i*192,-54,i*192,-31],snow,2.3);
+      line([i*181,54,i*192,54,i*192,31],snow,2.3);
+      for(let k=-2;k<=2;k++)line([i*191,k*10,i*(k?184:178),k*10],snow,1.5)
+    }
+    if(s.phase==='flight'){
+      circle(0,0,3,snow,0);
+      if(s.delivery){
+        // Use the simulation clock so pauses freeze both eyes in phase.
+        c.save();c.globalAlpha=s.assault?1:.16+.84*Math.min(1,.95+.95*Math.cos((s.blink||0)*TAU));
+        text(s.delivery,0,-122,16,snow,700,'center',322);c.restore()
+      }
+      if(Math.min(p.x,p.z,900-p.x,900-p.z)<40)text('КРАЙ КАРТЫ',0,-96,18);
+      else if(s.lookUp>.07){
+        text('ПАУЗА',0,-96,18);block(-70,-83,140*s.lookUp,3)
+      }
+      if(s.jam>.2)text('ПОМЕХИ',0,-66,16)
+    }
+    text('↑ '+Terrain.altitude(p).toFixed(1).replace('.',',')+' м',-96,159,18,snow,700,'center',86);
+    text(speedText(s)+' км/ч',0,159,19);
+    line([51,158,58,151,65,158,65,165,51,165,51,158],snow,1.8);
+    text(dist+' м',103,159,18,snow,700,'center',69);
+    if(s.phase==='countdown'){
+      circle(0,0,54,snow,4,TAU*(s.count%1||1));
+      text(Math.ceil(s.count),0,3,68,snow,800);
+      text(s.stick?(s.stick.mode==='gyro'?'Держи телефон удобно':'Веди джойстик справа'):s.sensor?'Смотри прямо':'Веди пальцем или стрелками',0,98,19,snow,700,'center',268);
+      legend(-99)
+    }
+  }

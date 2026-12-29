@@ -1,0 +1,286 @@
+/* Catalogue coordinates share one clear circle for both eyes and touch.
+   Level one is the desktop panorama, level two only dims it for contrast. */
+#fieldDesk:has(#window[open][data-app="market"])>:not(#skyline,#window,#tabletPush,#toast){visibility:hidden}
+body:not(.stereoMenu) #fieldDesk #window[open][data-app="market"]{
+ --u:calc(min(var(--pw,100vw),var(--ph,100vh),860px)/1000);
+ --dmSoft:#321a40aa;--dmLine:#ffc2ff52;--mid:calc(50% + (var(--pl,0px) - var(--pr,0px))/2);
+ --lift:calc(50% + (var(--pt,0px) - var(--pb,0px))/2);
+ --touch:max(40px,calc(103 * var(--u)));
+ --dmKey:clamp(11px,calc(32 * var(--u)),23px);--dmSmall:clamp(10px,calc(29 * var(--u)),21px);
+ position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;display:block;
+ margin:0;padding:0;border:0;border-radius:0;box-shadow:none;overflow:hidden;
+ color:white;font:500 var(--dmKey)/1.12 var(--font);text-shadow:0 1px 5px #09021d8f;
+ background:radial-gradient(circle at 50% 43%,#8f477e52 0,transparent calc(432 * var(--u))),
+   linear-gradient(180deg,#0e0a20b8,#100b21a8 42%,#10091fd9)
+}
+#fieldDesk #window[open][data-app="market"]::backdrop{background:transparent}
+body.vrGlass #fieldDesk #window[open][data-app="market"]{--u:.8px;--touch:80px}
+body:not(.stereoMenu) #fieldDesk #window[open][data-app="market"] :is(.winHead,#pane,#winBar,.dmSingle,.dmItem:not([hidden]),.dmCheckout){
+ display:contents;position:static;overflow:visible
+}
+#fieldDesk #window[open][data-app="market"] :is(#closeWindow,#appBadge,#topCredits,.dmSections,.dmSearch,.dmArrow,.dmIndex,#noProducts,
+ .dmItem>.packshot,.dmItem>strong,.dmDetails,.dmPrice,.basketAction,.dmBill,#cartNote,.dmCheckout>button){
+ position:absolute;left:calc(var(--mid) + var(--x,0) * var(--u));top:calc(var(--lift) + var(--y,0) * var(--u));
+ transform:translate(-50%,-50%);margin:0;padding:0;text-align:center
+}
+#fieldDesk #window[open][data-app="market"] #windowTitle{
+ position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden
+}
+body:not(.stereoMenu) #fieldDesk #window[open][data-app="market"] :is(#pane,#winBar,.winHead) button{
+ color:#fff;box-shadow:inset 0 0 0 1px var(--dmLine);
+ border-radius:calc(34 * var(--u));background:var(--dmSoft);
+ height:var(--touch);padding:0;min-height:0;font:650 var(--dmKey)/1.06 var(--font);letter-spacing:-.014em;
+ display:flex;align-items:center;justify-content:center;gap:.32em;white-space:normal;
+ transition:background-color .15s,filter .15s
+}
+body:not(.stereoMenu) #fieldDesk #window[open][data-app="market"] :is(#pane,#winBar,.winHead) button:is([aria-pressed=true],[data-go^="inc-"],.dmOrder):enabled {
+ background:var(--dmGradient);box-shadow:inset 0 0 0 1px var(--dmLine),0 2px 10px #5c0e7233;color:#fff
+}
+body:not(.stereoMenu) #fieldDesk #window[open][data-app="market"] :is(#pane,#winBar) button:disabled{
+ background:#1e172c70;color:#ddd5e8;box-shadow:inset 0 0 0 1px #fff3
+}
+#fieldDesk #window[open][data-app="market"] button:enabled:hover{filter:brightness(1.25)}
+#fieldDesk #window[open][data-app="market"] button:enabled:active{filter:brightness(1.5)}
+#fieldDesk #window[open][data-app="market"] #appBadge{
+ --x:-135;--y:-408;--tile:calc(89 * var(--u));display:block
+}
+#fieldDesk #window[open][data-app="market"] #topCredits{
+ --x:138;--y:-408;display:grid;justify-items:center;gap:calc(4 * var(--u));color:#ffdcad;
+ font:700 var(--dmKey)/1.15 var(--font);letter-spacing:-.018em;background:none
+}
+#fieldDesk #window[open][data-app="market"] #topCredits::before{content:"Баланс";font:500 var(--dmSmall)/1 var(--font);color:#e4dae8}
+body:not(.stereoMenu) #fieldDesk #window[open][data-app="market"] .winHead #closeWindow{
+ --y:-408;width:var(--touch);border-radius:50%
+}
+#fieldDesk #window[open][data-app="market"] #closeWindow .symbol{width:1.55em;height:1.55em}
+#fieldDesk #window[open][data-app="market"] #pane .dmSections{
+ --y:-278;display:grid;grid-template-columns:1fr 1.3fr 1.2fr;gap:calc(10 * var(--u));width:calc(648 * var(--u))
+}
+body:not(.stereoMenu) #fieldDesk #window[open][data-app="market"] #pane .dmSections button{font-size:var(--dmSmall)}
+#fieldDesk #window[open][data-app="market"] #pane .dmSearch{
+ --x:-406;--y:-142;display:grid;place-items:center;z-index:2;
+ background:var(--dmSoft);width:var(--touch);height:var(--touch);border-radius:50%;box-shadow:inset 0 0 0 1px var(--dmLine)
+}
+#fieldDesk #window[open][data-app="market"] .dmSearch svg{
+ width:1.4em;height:1.4em;fill:none;stroke:currentColor;stroke-width:1.7;pointer-events:none
+}
+#fieldDesk #window[open][data-app="market"] #searchMarket{
+ position:absolute;inset:0;width:100%;height:100%;padding:0;margin:0;
+ background:none;color:#fff;opacity:0;cursor:pointer;border:none;outline:0;font:inherit;font-size:max(16px,var(--dmKey))
+}
+#fieldDesk #window[open][data-app="market"] #pane .dmSearch:focus-within{
+ --x:0;--y:-278;width:calc(658 * var(--u));border-radius:calc(34 * var(--u));background:#321a40
+}
+#fieldDesk #window[open][data-app="market"] #searchMarket:focus{
+ opacity:1;cursor:text;padding:0 .8em;border-radius:inherit
+}
+#fieldDesk #window[open][data-app="market"] .dmSearch:focus-within svg{visibility:hidden}
+body.vrGlass #fieldDesk #window[open][data-app="market"] #pane .dmSearch{display:none}
+body:not(.stereoMenu) #fieldDesk #window[open][data-app="market"] #pane .dmArrow{
+ --x:411;width:var(--touch);border-radius:50%
+}
+body:not(.stereoMenu) #fieldDesk #window[open][data-app="market"] #pane [data-go="shopPrev"]{--x:-411}
+#fieldDesk #window[open][data-app="market"] [data-go="shopPrev"] .symbol{transform:rotate(180deg)}
+#fieldDesk #window[open][data-app="market"] .dmArrow .symbol{width:1.8em;height:1.8em}
+#fieldDesk #window[open][data-app="market"] #productCount{
+ --x:-411;--y:100;font-size:var(--dmSmall);color:#f2e7fb;font-variant-numeric:tabular-nums;white-space:nowrap
+}
+#fieldDesk #window[open][data-app="market"] #noProducts{color:#f6eeff}
+#fieldDesk #window[open][data-app="market"] #pane .dmSingle{touch-action:pan-y}
+body:not(.stereoMenu) #fieldDesk #window[open][data-app="market"] #pane .dmItem>.packshot{
+ --y:-89;display:grid;place-items:center;min-height:0;height:calc(255 * var(--u));width:calc(540 * var(--u));
+ background:radial-gradient(ellipse,#f1dfff6b 0%,#f1dfff30 40%,transparent 71%);border-radius:14%;pointer-events:auto;
+ touch-action:pan-y;cursor:grab;overflow:visible
+}
+#fieldDesk #window[open][data-app="market"] .dmItem>.packshot:active{cursor:grabbing}
+#fieldDesk #window[open][data-app="market"] .dmItem>.packshot :is(svg,canvas){pointer-events:none;width:100%;height:100%;object-fit:contain}
+#fieldDesk #window[open][data-app="market"] .dmItem>.tone-radio canvas{clip-path:inset(0 13% round 8%)}
+#fieldDesk #window[open][data-app="market"] #pane .dmItem>strong{
+ --y:76;width:calc(668 * var(--u));font:750 calc(45 * var(--u))/1.06 var(--font);letter-spacing:-.025em;white-space:nowrap
+}
+#fieldDesk #window[open][data-app="market"] .dmDetails{
+ --y:126;width:calc(710 * var(--u));font-size:var(--dmSmall);font-weight:500;line-height:1.04;color:#f1e2fa
+}
+#fieldDesk #window[open][data-app="market"] .dmPrice{
+ --y:179;display:flex;align-items:center;gap:.5em;white-space:nowrap;
+ font:750 calc(44 * var(--u))/1.08 var(--font);color:#ffd69b;font-variant-numeric:tabular-nums
+}
+body:not(.stereoMenu) #fieldDesk #window[open][data-app="market"] .dmPrice .availability{
+ font:540 var(--dmSmall)/1 var(--font);color:#eee6ff
+}
+#fieldDesk #window[open][data-app="market"] .basketAction{--x:-164;--y:278;width:calc(310 * var(--u))}
+body:not(.stereoMenu) #fieldDesk #window[open][data-app="market"] #pane .basketAction :is(.counter,.basketBtn,.soldBtn){
+ width:100%;height:var(--touch);font-size:var(--dmSmall);min-height:0;padding:0;white-space:normal
+}
+#fieldDesk #window[open][data-app="market"] .counter{background:#30223980;gap:0;box-shadow:none}
+body:not(.stereoMenu) #fieldDesk #window[open][data-app="market"] #pane .counter button{width:var(--touch)}
+#fieldDesk #window[open][data-app="market"] #pane .counter output{font-size:var(--dmSmall);white-space:nowrap}
+#fieldDesk #window[open][data-app="market"] #winBar .dmCheckout .dmOrder{--x:164;--y:278;width:calc(310 * var(--u))}
+body:not(.stereoMenu) #fieldDesk #window[open][data-app="market"] #winBar .dmCheckout [data-go="empty"]{
+ --x:406;--y:-142;width:var(--touch);border-radius:50%
+}
+body:not(.stereoMenu) #fieldDesk #window[open][data-app="market"] #winBar :is(.dmBill,#cartNote){
+ --y:390;display:flex;align-items:center;justify-content:center;gap:.45em;white-space:nowrap;
+ font:600 var(--dmSmall)/1.2 var(--font)
+}
+#fieldDesk #window[open][data-app="market"] #winBar #cartCount{font:inherit;color:#f2e6fc}
+#fieldDesk #window[open][data-app="market"] #winBar #cartTotal{color:#ffdcad;font-weight:750}
+#fieldDesk #window[open][data-app="market"] #winBar #cartTotal:not(:empty)::before{content:"· ";color:#f2e6fc}
+
+/* Window and card share the dial origin. Only the original buttons take touches. */
+body:not(.stereoMenu) #fieldDesk #window[open][data-app="market"]{isolation:isolate}
+body:not(.stereoMenu) #fieldDesk #window[open][data-app="market"]::before,
+body:not(.stereoMenu) #fieldDesk #window[open][data-app="market"] .dmItem:not([hidden])::before{
+ content:"";position:absolute;pointer-events:none;z-index:-1;
+ left:var(--mid);top:var(--lift);transform:translate(-50%,-50%);
+ width:calc(978 * var(--u));height:calc(963 * var(--u));
+ border:1px solid #ffc8ff61;border-radius:calc(46 * var(--u));
+ background:linear-gradient(180deg,#7a226f70,#451f6161 13.9%,#ffe4ff40 14%,#190e28c9 14.2%,#21132dd9 100%);
+ box-shadow:0 12px 38px #0e001d50,inset 0 1px #fff1
+}
+body:not(.stereoMenu) #fieldDesk #window[open][data-app="market"] .dmItem:not([hidden])::before{
+ width:calc(712 * var(--u));height:calc(444 * var(--u));border-radius:calc(32 * var(--u));
+ background:linear-gradient(155deg,#75427c70,#3b205f70 57%,#3c234ea8);
+ box-shadow:0 6px 16px #0a011e33,inset 0 1px #fff1
+}
+
+/* Dronsk 0.43.1. All hit rectangles inherit the original 1000-unit dial. */
+body:not(.stereoMenu) #fieldDesk #window[open][data-app="market"]{
+ --berry:#ac109d;--dmSoft:#fff;--dmLine:#ece4f0;--ink:#221a2c;--hint:#6a6275;
+ --dmGradient:linear-gradient(112deg,#c50c87,#9815bd 61%,#7815c8);
+ color-scheme:light;color:var(--ink);text-shadow:none;
+ background:linear-gradient(140deg,#20142b60,#1d12338c);
+ -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)
+}
+body:not(.stereoMenu) #fieldDesk #window[open][data-app="market"]::before{
+ box-sizing:border-box;border:0;
+ background:linear-gradient(112deg,#bd1bb3,#9123c4 55%,#7024bc) top/100% 14.2% no-repeat,
+ linear-gradient(180deg,#fff 14.3%,#faf8fc 26%,#f6f5f9 68%,#fff 87%);
+ box-shadow:0 12px 40px #18052b50,0 1px 5px #27183928
+}
+body:not(.stereoMenu) #fieldDesk #window[open][data-app="market"] .dmItem:not([hidden])::before{
+ box-sizing:border-box;width:calc(688 * var(--u));height:calc(427 * var(--u));border:0;
+ background:#fff;border-radius:calc(33 * var(--u));
+ box-shadow:0 4px 14px #4f275713,0 1px 2px #4b315313
+}
+body:not(.stereoMenu) #fieldDesk #window[open][data-app="market"] #appBadge{
+ --x:-130;--y:-422;--tile:calc(66 * var(--u));pointer-events:none
+}
+body:not(.stereoMenu) #fieldDesk #window[open][data-app="market"] #appBadge .appface{
+ box-shadow:none;background:transparent
+}
+body:not(.stereoMenu) #fieldDesk #window[open][data-app="market"] #windowTitle{
+ clip-path:none;position:absolute;left:calc(var(--mid) - 149 * var(--u));
+ top:calc(var(--lift) - 371 * var(--u));transform:translate(-50%,-50%);height:auto;width:auto;
+ overflow:visible;color:white;text-transform:uppercase;white-space:nowrap;letter-spacing:-.025em;
+ font:700 calc(22 * var(--u))/1.06 var(--font);pointer-events:none;margin:0
+}
+body:not(.stereoMenu) #fieldDesk #window[open][data-app="market"] #topCredits{
+ color:white;font-size:calc(36 * var(--u));font-variant-numeric:tabular-nums;letter-spacing:-.01em
+}
+body:not(.stereoMenu) #fieldDesk #window[open][data-app="market"] #topCredits::before{
+ color:#fae3ff;font-size:calc(24 * var(--u));font-weight:550
+}
+body:not(.stereoMenu) #fieldDesk #window[open][data-app="market"] :is(#pane,#winBar,.winHead) button{
+ color:var(--berry);background:#fff;box-shadow:0 1px 5px #30144212,inset 0 0 0 1px #e9dfed;
+ border-radius:calc(26 * var(--u));font-weight:650;text-shadow:none
+}
+body:not(.stereoMenu) #fieldDesk #window[open][data-app="market"] :is(#pane,#winBar) button:is([data-go^="inc-"],.dmOrder):enabled{
+ background:var(--dmGradient);color:#fff;box-shadow:0 3px 8px #b000911a
+}
+body:not(.stereoMenu) #fieldDesk #window[open][data-app="market"] :is(#pane,#winBar) button:disabled{
+ color:#777080;background:#ebe9ef;opacity:1;box-shadow:none
+}
+body:not(.stereoMenu) #fieldDesk #window[open][data-app="market"] .winHead #closeWindow{
+ color:white;background:#ffffff20;box-shadow:inset 0 0 0 1px #ffffff60;border-radius:50%
+}
+body:not(.stereoMenu) #fieldDesk #window[open][data-app="market"] #pane .dmSections button{
+ background:transparent;color:var(--ink);box-shadow:none;
+ flex-direction:column;gap:calc(6 * var(--u));letter-spacing:-.02em;
+ font-size:clamp(9px,calc(26 * var(--u)),20px);line-height:1;white-space:nowrap;
+ border-radius:calc(22 * var(--u));font-weight:560
+}
+#fieldDesk #window[open][data-app="market"] .dmSections .dmCategoryIcon{
+ display:block;color:#a716ae;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;
+ width:calc(43 * var(--u));height:calc(43 * var(--u));pointer-events:none
+}
+body:not(.stereoMenu) #fieldDesk #window[open][data-app="market"] #pane .dmSearch{
+ color:var(--berry);background:#fff;box-shadow:0 1px 6px #30144212,inset 0 0 0 1px #e9dfed
+}
+body:not(.stereoMenu) #fieldDesk #window[open][data-app="market"] #pane .dmSearch:focus-within{
+ color:#5f4b65;background:#fff;box-shadow:0 0 0 2px var(--berry)
+}
+body:not(.stereoMenu) #fieldDesk #window[open][data-app="market"] #searchMarket{color:var(--ink);caret-color:var(--berry)}
+body:not(.stereoMenu) #fieldDesk #window[open][data-app="market"] #pane .dmArrow,
+body:not(.stereoMenu) #fieldDesk #window[open][data-app="market"] #winBar .dmCheckout [data-go="empty"]{border-radius:50%}
+body:not(.stereoMenu) #fieldDesk #window[open][data-app="market"] :is(#productCount,#noProducts,.dmDetails,#cartCount){
+ color:var(--hint);text-shadow:none
+}
+body:not(.stereoMenu) #fieldDesk #window[open][data-app="market"] #pane .dmItem>.packshot{
+ --y:-84;box-sizing:border-box;width:calc(661 * var(--u));height:calc(235 * var(--u));
+ background:radial-gradient(ellipse at 42% 42%,#fff9,transparent 70%),linear-gradient(112deg,#ffedf3,#f3edff);
+ border-radius:calc(25 * var(--u));isolation:isolate
+}
+#fieldDesk #window[open][data-app="market"] .dmItem>.packshot::before{opacity:.55}
+#fieldDesk #window[open][data-app="market"] .dmItem>.packshot :is(svg,canvas){mix-blend-mode:multiply}
+body:not(.stereoMenu) #fieldDesk #window[open][data-app="market"] #pane .dmItem>strong{
+ color:var(--ink);font-size:calc(41 * var(--u));--y:72;letter-spacing:-.026em
+}
+body:not(.stereoMenu) #fieldDesk #window[open][data-app="market"] #pane .dmDetails{
+ --y:119;font-size:clamp(10px,calc(28.5 * var(--u)),21px);line-height:1.08;max-width:calc(654 * var(--u));font-weight:460
+}
+body:not(.stereoMenu) #fieldDesk #window[open][data-app="market"] .dmPrice{
+ --y:170;color:#ac0e95;gap:calc(21 * var(--u));letter-spacing:-.03em;font-size:calc(44 * var(--u));font-weight:780
+}
+body:not(.stereoMenu) #fieldDesk #window[open][data-app="market"] #pane .dmPrice .availability{
+ color:#594862;background:#f6f2f8;padding:.27em .58em;border-radius:.52em;font-weight:550;
+ font-size:calc(25 * var(--u));letter-spacing:0
+}
+body:not(.stereoMenu) #fieldDesk #window[open][data-app="market"] #pane .sold .dmPrice{color:#82798c}
+body:not(.stereoMenu) #fieldDesk #window[open][data-app="market"] #pane .counter{
+ background:#f6e8f6;border-radius:calc(26 * var(--u));box-shadow:none
+}
+body:not(.stereoMenu) #fieldDesk #window[open][data-app="market"] #pane .counter output{color:#8f0b89}
+body:not(.stereoMenu) #fieldDesk #window[open][data-app="market"] #winBar :is(.dmBill,#cartNote){
+ color:var(--hint);font-size:var(--dmSmall);letter-spacing:-.01em
+}
+body:not(.stereoMenu) #fieldDesk #window[open][data-app="market"] #winBar #cartTotal{color:var(--berry)}
+body:not(.stereoMenu) #fieldDesk #window[open][data-app="market"] #winBar #cartTotal:not(:empty)::before{color:#ac96af}
+body:not(.stereoMenu) #fieldDesk #window[open][data-app="market"] #winBar #cartNote.short{color:#b82449}
+#fieldDesk #window[open][data-app="market"] .dmBill::before{
+ content:"";width:1.3em;height:1.3em;background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%23ae159e' stroke-width='1.8' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M2 3h3l3.5 13h11L22 7H6.5'/%3E%3Ccircle cx='10' cy='20' r='1.2'/%3E%3Ccircle cx='19' cy='20' r='1.2'/%3E%3C/svg%3E")
+}
+body:not(.stereoMenu) #fieldDesk #window[open][data-app="market"] button:enabled:hover{filter:brightness(.965)}
+body:not(.stereoMenu) #fieldDesk #window[open][data-app="market"] button:enabled:active{filter:brightness(.92)}
+body:not(.stereoMenu) #fieldDesk #window[open][data-app="market"] button:is(:focus-visible,.vrFocus){
+ outline:3px solid #7214bb!important;outline-offset:-3px
+}
+body:not(.stereoMenu) #fieldDesk #window[open][data-app="market"] :is(#closeWindow,.dmOrder,[data-go^="inc-"]):is(:focus-visible,.vrFocus){
+ outline-color:#fff!important;box-shadow:0 0 0 3px #781ec2
+}
+@media (max-height:379px),(max-width:379px){
+ body:not(.stereoMenu) #fieldDesk #window[open][data-app="market"] #pane .dmSections button{font-size:calc(26.5 * var(--u))}
+ body:not(.stereoMenu) #fieldDesk #window[open][data-app="market"] #pane .dmDetails{font-size:calc(29 * var(--u))}
+}
+
+body:not(.stereoMenu) #fieldDesk #window[open][data-app="market"] #pane .basketAction .counter{
+ padding:0;justify-content:space-between
+}
+body:not(.stereoMenu) #fieldDesk #window[open][data-app="market"] #pane .dmItem.sold .packshot{opacity:.79}
+body:not(.stereoMenu) #fieldDesk #window[open][data-app="market"] .dmDetails,
+body:not(.stereoMenu) #fieldDesk #window[open][data-app="market"] #winBar .dmBill #cartCount{color:var(--hint)}
+body:not(.stereoMenu) #fieldDesk #window[open][data-app="market"] #winBar #cartNote{
+ max-width:calc(620 * var(--u));white-space:normal;line-height:1.04
+}
+@media (max-width:389px),(max-height:389px){
+ body:not(.stereoMenu) #fieldDesk #window[open][data-app="market"] #pane .basketAction :is(.basketBtn,.soldBtn,.counter),
+ body:not(.stereoMenu) #fieldDesk #window[open][data-app="market"] #winBar .dmOrder{font-size:calc(29.5 * var(--u))}
+}
+
+body:not(.stereoMenu) #fieldDesk #window[open][data-app="market"] #pane .dmSections button[aria-pressed=true]:enabled{
+ color:#9c108f;background:#fbe9f8;font-weight:720;box-shadow:inset 0 -2px #c00ca6
+}
+body:not(.stereoMenu) #fieldDesk #window[open][data-app="market"] #pane .dmItem>.packshot :is(svg,canvas){inset:0;margin:auto;max-height:100%}
+body:not(.stereoMenu) #fieldDesk #window[open][data-app="market"] #pane .dmItem .dmPrice{color:#ac0e95}
+body:not(.stereoMenu) #fieldDesk #window[open][data-app="market"] #pane .basketAction :is(.basketBtn,.soldBtn){border-radius:calc(26 * var(--u))}
+body:not(.stereoMenu) #fieldDesk #window[open][data-app="market"] #pane .basketAction .basketBtn[data-go^="dec-"]{color:#971089;background:#f8e6f5}

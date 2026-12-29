@@ -1,0 +1,29 @@
+#town{padding-bottom:18px}#schemes{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}#schemes button{font-size:14px;padding:10px 16px}.board{display:grid;grid-template-columns:minmax(0,1fr) clamp(312px,29vw,385px);gap:20px;align-items:start}
+#mapPane{position:sticky;top:8px;display:grid;grid-template-columns:minmax(0,1fr);place-items:center;min-height:320px;background:radial-gradient(ellipse,#31362d,#161a17);border:1px solid #44493f}
+#atlas{display:block;width:min(100%,max(465px,calc(100vh - 163px)));height:auto;aspect-ratio:1;cursor:crosshair;touch-action:none}
+.tools{position:absolute;bottom:8px;right:9px;display:flex;gap:3px}.tools button{background:#20261fef;color:#ffefc7;padding:7px 11px;font-size:16px}
+#town article{font-size:14px;color:#dedfd1}#town article button{padding:9px 13px;font-size:13px}#town p{line-height:1.45;margin:7px 0 11px}#town h2{color:#f8eaca;font-size:26px;margin:6px 0 4px;line-height:1.18}
+#town h3{margin:12px 0;padding-top:12px;border-top:1px solid var(--line);font-size:13px;color:#fac977;text-transform:uppercase;letter-spacing:.083em}
+#town .hint{color:#aab1a1;font-size:12px}#drive,#stats{display:flex;gap:10px;margin-bottom:10px}#drive label{flex:1}
+#town label{font:13px system-ui;letter-spacing:0;color:#d1d6c5}#town select{display:block;width:100%;margin-top:5px;font:bold 14px system-ui;padding:7px;background:#282c25;color:#faf3da}
+#stats{font:600 14px ui-monospace,monospace;justify-content:space-between}#town .row{margin:10px 0;gap:8px}#layers{display:grid;grid-template-columns:1fr 1fr;gap:6px}#layers label{display:flex;align-items:center;gap:5px;cursor:pointer}
+#town input[type="checkbox"]{width:15px;height:15px}#jam{padding:10px 0 4px}#testzone{font-size:12px;color:#efc887}#town summary{color:#f1dfb8;font-size:13px;cursor:pointer;padding:9px 0}#town a{color:#a9d8bd}#town details{font-size:13px;border-top:1px solid var(--line)}
+@media(max-width:850px){.board{grid-template-columns:minmax(0,1fr);gap:12px}#mapPane{position:relative;top:0;min-height:0}#atlas{width:100%;max-width:740px}#schemes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}#schemes button{font-size:12px;padding:9px 3px}#layers{grid-template-columns:repeat(3,1fr)}}
+#fly{display:flex;align-items:stretch;gap:7px;margin:6px 0 11px}#fly select{margin-top:0;min-width:0}#fly button{flex:none}
+#drive select{box-sizing:border-box}#drive label{min-width:0}
+#stats{gap:7px;font:600 14px system-ui}#stats>div{flex:1;background:#20251e;padding:7px 10px 9px;border-radius:4px}#stats small{display:block;color:inherit;margin-bottom:3px}#stats div:first-child{color:#8acbfe;border-left:3px solid #4693db}#stats div+div{color:#fbaac7;border-left:3px dashed #d36a96}
+#town .tripActions{display:grid;grid-template-columns:1fr 1.1fr auto;gap:6px}#town .tripActions button{padding:9px 5px}#town #ride{background:#e8bc78;color:#21261f;font-weight:650}#rate{min-width:39px}
+#track{height:3px;background:#3c433b;margin:10px 0 7px}#track span{height:100%;display:block;width:0;background:#e8bc78}#running{min-height:16px}#length{min-width:60px;flex:1;accent-color:#e8bc78}
+#layers input{accent-color:#efc888;margin:0}#layers{row-gap:10px}#jam select{font-size:13px;width:100%;box-sizing:border-box}
+#town small{letter-spacing:.04em}#mapPane{overflow:hidden}#town .hide{display:none!important}
+#town #info p{margin:5px 0 8px}#town label[for="length"]{min-width:45px}
+@media(max-width:580px){#town #layers{grid-template-columns:1fr 1fr}#layers label{font-size:12px}#town article{min-width:0}#town #info h2{font-size:23px}#town #stats{font-size:13px}.tools button{padding:5px 9px}}
+#mapPane.maximized{position:fixed;inset:0;z-index:20;background:#131911;min-height:0}#mapPane.maximized #atlas{width:min(100vw,100vh);max-width:100%;height:auto}#mapPane.maximized .tools{bottom:15px;right:15px}
+#jam label{display:block;margin-bottom:8px}#detail:empty{display:none}#town #enlarge{margin-right:4px}#town #enlarge:hover,#town .tools button:hover{color:#111412;background:#f6cb74}
+
+#town #trussTrip{border-color:#74724d;margin:0 0 15px;color:#edce8f;background:#30332a;width:100%;font-weight:600}
+#town #trussTrip:hover{background:#e8bc78;color:#21261f}#town #layers{margin-top:5px}
+
+@media(max-width:1024px),(max-height:620px),(pointer:coarse){
+ #town #schemes button{white-space:normal;min-width:0;height:auto}
+}

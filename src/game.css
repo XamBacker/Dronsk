@@ -1,0 +1,118 @@
+#fieldDesk #gesture{display:none}
+#fieldDesk #missionKeys{position:absolute;display:flex;align-items:center;justify-content:center;bottom:calc(3.2% + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);white-space:nowrap;gap:12px}
+#fieldDesk #missionKeys button,#fieldDesk #ranks,#pauseGame,#shootGame{background:#121829e6;color:#f6f7ff;border:1px solid #ffffff3d;box-shadow:0 6px 20px #0001;display:flex;align-items:center;justify-content:center;gap:10px;font-weight:600;line-height:1;font-size:clamp(14px,1.22vw,22px);border-radius:1em;padding:0 1.65em;height:3.1em}
+#fieldDesk #missionKeys #goOps{color:#211528;background:#ffc082;border-color:#ffc082}
+#fieldDesk #missionKeys button:hover,#fieldDesk #ranks:hover{filter:brightness(1.13)}
+#fieldDesk #ranks{position:absolute;right:var(--inset);bottom:calc(3.2% + env(safe-area-inset-bottom));width:3.1em;padding:0;color:#ffcb86}
+#fieldDesk #placeTag{bottom:calc(5.3% + env(safe-area-inset-bottom))}
+#fieldDesk #dock{bottom:calc(15% + env(safe-area-inset-bottom));--tile:clamp(55px,min(6.6vw,9.4vh),113px)}
+#play{position:fixed;inset:0;z-index:90;overflow:hidden;background:#10182a;color:#fff;user-select:none;touch-action:none}
+#play canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#play button{position:absolute;z-index:2;background:#10142077;backdrop-filter:none;padding:0;width:44px;height:44px;border-radius:50%;border:1px solid #ffffff61;touch-action:manipulation}
+#play #pauseGame{top:max(14px,env(safe-area-inset-top));left:max(14px,env(safe-area-inset-left))}
+#play button:active{background:#ffaf63bb}
+#mission{margin:auto;box-shadow:0 35px 140px #01041688;background:linear-gradient(145deg,#22293e,#101629 75%);color:#f6f6ff;border-radius:24px;width:min(620px,95vw);max-width:96vw;max-height:94vh;max-height:94dvh;padding:24px;border:1px solid #ffffff26;overscroll-behavior:contain;scrollbar-color:#556383 transparent;font:16px var(--font);--tone:#ffc487}
+#mission::backdrop{background:#070b1cbc}
+#mission.large{width:min(1180px,96vw)}
+#mission button,#mission select{display:inline-flex;font:inherit;align-items:center;justify-content:center;border-radius:11px;gap:9px;padding:.7em 1em;color:inherit;background:#ffffff10;border:1px solid #ffffff12;min-height:42px}
+#mission button:hover:not(:disabled),#mission select:hover{background:#ffffff21}
+#mission button.hot{color:#21182c;background:var(--tone);font-weight:600}
+#mission button.hot:hover:not(:disabled){background:#ffdaaf}
+#mission button.chosen{color:#ffd49f;border-color:#ffc17d88;background:#fbac6d16}
+#mission button.danger{color:#ffb3af}
+#mission #dismiss{border-radius:50%;width:32px;height:32px;min-height:0;padding:0;font:22px/1 var(--font)}
+#mission :focus-visible{outline:2px solid #ffe2b8;outline-offset:2px}
+#mission select{font-size:1em;background:#2c354e;width:100%;margin-top:.27em;display:block;padding:.5em}
+#captionRow,#mission .line,#mission .bottom{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#missionStamp{font-size:.77em;font-weight:600;letter-spacing:.11em;color:#adc2df}
+#mission h2{font-size:1.75em;line-height:1.15;letter-spacing:-.03em;margin:4px 0 12px}
+#mission h3{margin:1em 0 .58em;font-size:1.08em}
+#mission p{margin:8px 0 14px;line-height:1.4;color:#d0d6e5;font-size:.94em}
+#mission .muted,#mission label{font:500 .85em/1.45 var(--font);letter-spacing:normal;color:#aab8d2}
+#mission .bottom{margin-top:16px;flex-wrap:wrap}
+#mission .bottom button{flex:1}
+#mission .line{padding:10px 0;border-bottom:1px solid #ffffff13;line-height:1.32}
+#mission .stats3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}
+#mission .stat3{background:#ffffff0b;border-radius:12px;padding:12px;display:grid;gap:5px}
+#mission .gold{color:var(--tone)}
+#mission .stat3 strong{font-size:1.23em;font-weight:580}
+#mission .actions{display:grid;gap:9px;margin-top:12px}
+#mission .actions button{text-align:left;justify-content:space-between}
+#mission .pair{display:flex;gap:9px}#mission .pair>*{flex:1}
+#mission .spread{display:grid;grid-template-columns:minmax(274px,1fr) min(60vw,78vh);gap:22px;align-items:center}
+#mission .carto{position:relative;overflow:hidden;background:#292d35;border-radius:12px;aspect-ratio:1}
+#mission .carto canvas{width:100%;height:auto;aspect-ratio:1;cursor:crosshair;touch-action:none}
+#mission .mapTools{position:absolute;bottom:9px;right:9px;display:flex;gap:5px}
+#mission .mapTools button{background:#10182bef;border:0;min-height:33px;padding:6px 12px}
+#mission .mapTools button:hover{background:#313e58}
+#mission .key{display:inline-flex;align-items:center;gap:6px}
+#mission .key:before{content:"";width:12px;height:12px;border-radius:50%;background:#fd976f}
+#mission .key.blue:before{background:#72cbff}
+#mission .statDetail{padding:10px;background:#ffffff0a;border-radius:9px;font-size:.91em;line-height:1.45}
+#mission .stamp{color:var(--tone);font-size:2.2em;line-height:1.18}
+#mission details{font-size:.88em;color:#c0c9df;margin-top:14px}
+#mission summary{cursor:pointer}
+#mission .loading:before{display:block;content:"";width:26px;height:26px;border:3px solid #ffffff29;border-right-color:var(--tone);border-radius:50%;animation:rev .8s linear infinite;margin:20px auto}
+@keyframes rev{to{transform:rotate(360deg)}}
+@media(max-height:560px) and (orientation:landscape){
+ #fieldDesk #dock{bottom:calc(17% + env(safe-area-inset-bottom));--tile:min(11.6vh,59px)}
+ #fieldDesk #missionKeys{gap:7px;bottom:calc(2.4% + env(safe-area-inset-bottom))}
+ #fieldDesk #missionKeys button,#fieldDesk #ranks{height:2.8em;padding-inline:1.4em;font-size:12px;border-radius:11px}
+ #fieldDesk #ranks{padding:0;width:2.8em}
+ #fieldDesk .shortcut{gap:.35em;font-size:clamp(10px,2.65vh,14px)}
+ #mission{font-size:13px;border-radius:16px;padding:12px 17px}
+ #mission .spread{gap:14px;grid-template-columns:minmax(260px,1fr) min(49vw,80vh)}
+ #mission.large{width:min(94vw,calc(480px + 80vh))}
+ #mission .spread>div:first-child{max-height:77vh;overflow:auto;scrollbar-width:thin;padding-right:4px}
+ #mission h2{font-size:1.43em;margin:3px 0 6px}#mission h3{margin:.5em 0}
+ #mission button,#mission select{min-height:35px;padding:.53em .75em}
+ #mission .stat3{padding:8px}
+ #mission p{margin:5px 0}
+ #mission .stats3,#mission .actions,#mission .bottom{margin:9px 0 0;gap:6px}
+ #mission .line{padding:6px 0}
+}
+@media(orientation:portrait),(max-width:600px) and (min-height:561px){
+ #fieldDesk #dock{bottom:calc(14.5% + env(safe-area-inset-bottom));--tile:min(12.8vw,6.6vh);row-gap:1.5vh}
+ #fieldDesk #placeTag{display:none}
+ #fieldDesk #missionKeys{bottom:calc(4.5% + env(safe-area-inset-bottom));gap:7px;left:45%}
+ #fieldDesk #missionKeys button,#fieldDesk #ranks{font-size:clamp(11px,3.15vw,16px);padding-inline:1em;height:3.2em}
+ #fieldDesk #ranks{bottom:calc(4.5% + env(safe-area-inset-bottom));padding:0;width:3.2em}
+ #mission{padding:16px;font-size:14px}
+ #mission .spread{display:flex;flex-direction:column;gap:13px}
+ #mission .spread>div{width:100%}
+ #mission .carto{order:-1;max-width:min(47dvh,100%)}
+ #mission .action{gap:7px}
+ #mission .stat3{padding:9px}
+}
+#mission.stereo{background:transparent;box-shadow:none;border:0;padding:0;width:100vw;max-width:none;transform:none}
+#mission.stereo #captionRow{display:none}
+#mission.stereo #mBody{display:grid;grid-template-columns:1fr 1fr;text-align:center;align-items:center;min-height:80vh}
+#mission .vrNext{margin:auto;max-width:76%;font-size:clamp(13px,2.4vw,25px);text-shadow:0 2px 6px #000}
+#mission .vrNext p{color:#ffd297}
+#mission .vrNext small{font-size:.72em;letter-spacing:0}
+#mission button:disabled{opacity:.52}
+#mission select{max-width:100%;text-overflow:ellipsis}
+#mission .spread>div{min-width:0}
+#mission .mapTools button{box-shadow:0 2px 9px #1114}
+@media (max-width:900px){#mission .mapTools button{font-size:12px;padding:4px 7px}}
+/* Mirror the right stick. Its centre in Vitok units is edge - 146, y + 133. */
+#play #shootGame{
+ --diam:clamp(62px,17vmin,98px);
+ --inset:max(calc(env(safe-area-inset-left,0px) + 10px + var(--diam)*.5),25.55vmin);
+ left:var(--inset);right:auto;top:calc(50% + 23.275vmin);
+ transform:translate(-50%,-50%);width:var(--diam);height:var(--diam);
+ border-radius:50%;border:1.75px solid #fff4d8c2;
+ background:#161a20a1;color:#fff4db;box-shadow:inset 0 0 0 4px #0e101340,inset 0 0 0 5px #ffe4b855,0 1px 5px #0d0e112b;
+ font:700 clamp(12px,3.55vmin,16px)/1 system-ui,sans-serif;letter-spacing:.025em;
+ text-transform:uppercase;text-shadow:0 1px 3px #0009;
+ -webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;touch-action:none
+}
+#play #shootGame:is(:active,.pressed){background:#ffc284dc;color:#191c22;border-color:#ffe9ca;text-shadow:none}
+@media (max-height:310px){
+ #play #shootGame{--diam:54px;top:68%}
+}
+#play.vr #shootGame{display:none}
+
+#play.fpv :is(#pauseGame,#resetView){color:#fff;background:transparent;border:1px solid #fff;box-shadow:0 0 0 1px #0b0b0dc9,inset 0 0 0 1px #0b0b0dc9;text-shadow:0 1px 2px #000}
+#play.fpv #pauseGame svg{stroke:#121217;stroke-width:1.75;paint-order:stroke fill}
+#play.fpv #pauseGame:active{background:#ffffff33}

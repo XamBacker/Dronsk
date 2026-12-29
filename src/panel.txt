@@ -1,0 +1,32 @@
+<section id="town">
+<div id="schemes"><button data-n="0">Исходная карта</button><button data-n="1" class="active">Дронск · 900 × 900 м</button><button data-n="2">Дронск · 1991</button></div>
+<div class="board"><div id="mapPane"><canvas id="atlas" aria-label="Интерактивная карта. Масштаб и перемещение, выбор въезда, двора и выезда"></canvas>
+<div class="tools"><button id="enlarge" title="Развернуть карту" aria-label="Развернуть или свернуть карту">⛶</button><button id="minus" aria-label="Отдалить">−</button><button id="fit">1×</button><button id="plus" aria-label="Приблизить">+</button></div>
+</div>
+<article><div id="info"></div>
+<div id="rTools">
+<h3>Поездка на пикапе</h3>
+<div id="drive"><label>Въезд<select id="gi"></select></label><label>Двор<select id="yi"></select></label><label>Выезд<select id="go"></select></label></div>
+<p id="approach" class="hint"></p><div id="stats"></div>
+<div class="row tripActions"><button id="ride">▶ Проехать</button><button id="shuffle">Другой путь</button><button id="rate" title="Скорость просмотра">4×</button></div>
+<div id="track"><span></span></div><div id="running" class="hint"></div>
+<p class="hint">А–Е обозначают блокпосты, С1–С7 — просёлки. Нажмите на номер двора, затем на места въезда и выезда.</p>
+<h3>Ориентиры и слои</h3>
+<div id="fly"><select id="poi" aria-label="Приблизить место"></select><button id="look">Показать</button></div>
+<p class="hint" id="detail"></p>
+<button id="trussTrip" class="hide">▶ По мосту и под ним</button><div id="layers"></div>
+<div id="jam"><label>Первая зона РЭБ<select id="firstZone"></select></label><label>Вторая зона РЭБ<select id="secondZone"></select></label>
+<div class="row"><label for="length">Радиус</label><input id="length" type="range" min="80" max="100" step="1" value="90"><output id="measure"></output></div><p class="hint" id="radii"></p>
+<div id="testzone"></div></div>
+</div>
+<div id="old" class="hide"><p>Сцена 0.18.1 в границах полёта. Смените подложку, чтобы сравнить план с видом сверху.</p><button id="satView">Вид сверху</button></div>
+<div class="row"><button id="saveMap">Сохранить PNG</button></div>
+<details id="legend"><summary>Условные обозначения</summary>
+<p>С5 выходит из города у механического завода, С6 идёт между железной дорогой и стройкой, С7 — вдоль реки севернее Е. С5 и С7 открыты с обеих сторон. У Б, В, Е, С1, С3 и С6 лесополоса тянется по одной обочине.</p>
+<p>Оранжевым выделены главные дороги. Белые линии показывают улицы и проезды. Ширина линии зависит от класса дороги. Крест в кружке обозначает переезд, прямоугольник с поперечинами — тоннель под насыпью. Три моста с парными стальными фермами разделяют дороги по высоте. Поворота с верхней дороги на нижнюю нет. У шахты два погрузочных пути.</p>
+<p>Медная линия обозначает теплотрассу, бирюзовый пунктир — газ. Поперечные планки на трубах отмечают арки над дорогой. Зелёная линия с засечками обозначает ЛЭП. Рыжие дома — магазины. Пунктир в торцах панелек показывает подворотни. Бирюзовая перекладина с будкой обозначает заводские ворота. Двойные медные и зелёные перекладины показывают трубные арки. Сетка имеет шаг 100 м.</p>
+<p>Малые кольца отмечают высотные объекты, два красных центра показывают выбранную пару. В слое «Объекты игры» буква П обозначает игровую установку, Р — радар. Этот режим предназначен для просмотра планировки. В игре скрытые объекты открываются после снятия помех при сближении менее чем на 15 корпусов по горизонтали.</p>
+<p>Длина измеряется по оси дороги. Расчёт времени учитывает класс улицы, повороты и темп поездки. Для коротких расстояний маршрут может огибать квартал. Кнопка скорости меняет только воспроизведение. На схеме нет симуляции трафика, уклонов и столкновений.</p>
+</details>
+<details><summary>Материалы для сравнения</summary><p>Из трёх присланных схем OpenStreetMap взяты разные направления кварталов, вытянутые участки, старые улицы вдоль воды и разрывы зелёной поймы. На фотографиях районов видны длинные панельные корпуса, зелёные дворы и переход к частной застройке. Для промышленных площадок использованы фотографии ограды ПО-2, проходной с воротами, водонапорной башни и затонувшего судна. Посёлок вымышлен.</p><p><a href="https://torzhokmuseum.ru/wp-content/uploads/2021/01/nauchnaya-konczepcziya-viem-1996-g..pdf#page=22" target="_blank" rel="noopener">Торжок · история планировки</a><br><a href="https://v-solonbekov.livejournal.com/52795.html" target="_blank" rel="noopener">Конаково · серия аэрофотографий</a><br><a href="https://mapcarta.com/ru/Заславль" target="_blank" rel="noopener">Заславль · карта</a></p></details>
+</article></div></section>

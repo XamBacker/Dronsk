@@ -1,0 +1,137 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#081b1e">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Дронск">
+<meta name="format-detection" content="telephone=no">
+<link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,/*TOUCHICON*/">
+<title>Дронск · Планшет</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#111412;color:#f8f2dc;font:15px system-ui,sans-serif;--accent:#f6cb74;--line:#393f38}
+main{width:min(1480px,100%);margin:auto;padding:20px 3.2vw}header,nav,footer,.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{justify-content:space-between;padding:6px 0 18px}b{letter-spacing:.13em;font-size:23px;font-weight:900}b span{color:var(--accent)}small,label,footer{font:12px ui-monospace,monospace;letter-spacing:.06em;color:#adb6a6}button,select{cursor:pointer;background:#20251f;border:1px solid #44493f;border-radius:4px;padding:11px 15px;color:inherit;font:inherit;max-width:100%}button.active,button:hover{background:#f6cb74;color:#201f19;border-color:#f6cb74}button:disabled{opacity:.5}#scene{position:relative;background:#1a1e19;border-block:1px solid var(--line);overflow:hidden;min-height:320px;height:clamp(350px,64vh,860px);margin-bottom:18px}canvas{width:100%;height:100%;display:block;touch-action:none}#scene > aside{position:absolute;left:2%;top:6%;width:210px;padding:14px;background:#171c18ee;border:1px solid #5b6156;display:grid;gap:9px}#scene > aside small{color:#e0d9c7;line-height:1.55}.hide{display:none!important}.bar{position:absolute;bottom:0;left:0;right:0;height:3px;background:#ffffff1a}.bar i{display:block;height:100%;background:var(--accent)}.row{margin-bottom:16px}input{accent-color:var(--accent);width:155px}footer{justify-content:space-between;line-height:1.7;border-top:1px solid var(--line);padding-top:14px}#hr{color:var(--accent)}#clock{display:flex;align-items:center;gap:10px}#tip{letter-spacing:.01em}nav{gap:6px}nav button{font-size:14px}#caption{display:block;color:#a8af9e;margin-top:3px}#readout{color:var(--accent)}@media(max-width:740px){main{padding:10px}header{padding-bottom:10px}nav button,button,select{font-size:13px;padding:8px}#scene{height:56vh}#scene > aside{max-width:96%;width:96%;top:auto;bottom:1%;display:flex;flex-wrap:wrap;gap:6px;padding:7px}#scene > aside small{width:100%;font-size:11px}#scene > aside button{flex:1;padding:5px;font-size:11px}}
+</style>
+<body class="tablet"><noscript><div style="background:#081b1e;color:white;position:fixed;inset:0;z-index:9999;display:grid;align-content:center;padding:8vw;font:18px/1.45 system-ui"><strong style="font-size:30px;color:#daff39">Дронск</strong><p>Здесь доступен только просмотр файла. Для запуска нужен браузер с JavaScript.</p><p>На Mac откройте Dronsk-Phone.command рядом с Dronsk.html. Подключите телефон к той же сети Wi-Fi и откройте QR-код в Safari или Chrome.</p></div></noscript><main><header><button id="returnHome"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m10 5-7 7 7 7M3 12h18"/></svg><span>Планшет</span></button><nav id="nav"></nav></header>
+<div id="scene"><canvas id="cv"></canvas><aside id="panel" class="hide"><small id="bank"></small><button id="swap"></button><button id="art">Артподдержка · 400</button><button id="avia">Авиация · 650</button><button id="send">Подтвердить</button><button id="report">Проверить разведку</button><button id="reset">Сбросить демо</button><small id="readout"></small></aside><div class="bar" id="bar"><i></i></div></div>
+<div class="row"><select id="models"></select><button id="action">Пауза</button><button id="again">Сначала</button><div id="clock"><label for="hour">ВРЕМЯ</label><input id="hour" type="range" min="0" max="1439" value="1155"><output id="hr"></output><button id="loop">Цикл суток</button></div></div>
+<footer><span id="tip"></span><span>ДРОНСК · 900 × 900</span></footer></main>
+<script>
+const GAME=/*GAME*/;
+/*SCRIPTS*/
+const $=id=>document.getElementById(id),cv=$('cv'),c=cv.getContext('2d'),create=(w,h)=>Object.assign(document.createElement('canvas'),{width:w,height:h}),pick=$('models');
+let S=null,stageID='';
+function artwork(){return /*DATA*/}
+function weaponData(id){return artwork()[id]}
+function stage(){
+ const key=mode===2?pick.value:mode===1?'sky':'air';
+ if(!S||key!==stageID){
+  const pool=artwork(),needed=mode===2?(key.endsWith('-truck')?[key.slice(0,-6)+'-cargo','truck']:[key]):mode===1?[]:['aircraft','delta','cruise','interceptor'];
+  const selected={};for(const id of needed)selected[id]=pool[id];
+  S=VitokStage.create(selected,create);stageID=key
+ }
+ return S
+}
+const images=['/*PAPER*/','/*SAT*/'],orig=[];
+const plates={get 0(){return getPlate(0)},get 1(){return getPlate(1)}};
+function getPlate(i){if(!orig[i]){orig[i]=new Image;orig[i].src='data:image/jpeg;base64,'+images[i]}return orig[i]}
+let names={ak:'АК · тактический, чёрный полимер',saiga:'Сайга · 12 калибр, чёрный пластик',shotgun:'МР-153 · орех',post:'Блокпост',aircraft:'Самолёт',interceptor:'Ракета ПВО',cruise:'Крылатая ракета',delta:'БПЛА',truck:'Пустой кузов',aerial:'Мобильная РЭБ',item0:'Осколочный',item1:'Кумулятивный · ПГ-7В',item2:'Тандемный'};
+for(let [n,v]of Object.entries({'AA':'ПВО','EW':'РЭБ','Radar-A':'Артрадар','Radar-B':'Радар ПВО'}))for(let [a,b]of [['','позиция'],['-cargo','груз'],['-truck','в кузове']])names[n+a]=v+' · '+b;
+['Пикап','Внедорожник','Фургон','Тяжёлый грузовик','Бортовой грузовик','Бронетранспортёр'].forEach((n,i)=>names['mobile-'+i]=n+' · РЭБ');
+let mode=0,t=0,last=0,frozen=false,loop=false,yaw=.9,pitch=.31,money=2000,opened=false,sat=false,kind=0,pin=null,marks=0,zoom=1,ox=0,oy=0,drag=null,thumb=0,scale=1;
+$('returnHome').onclick=()=>choose(4);
+let previewTime=null;
+function choose(i){
+ if(GAME){
+  if(mode===4&&i!==4&&i!==3)previewTime=nowMin;
+  if((i===4||i===3)&&previewTime!==null){
+   nowMin=previewTime;previewTime=null;loop=false;$('loop').classList.remove('active')
+  }
+ }
+ if(GAME&&[0,1,2].includes(i))return;
+ if(GAME&&(i===3||i===5)){if(mode!==4)choose(4);DronGame.intel();return}
+ drawnView=null;
+ if(mode===4&&i!==4)FieldDesk.leave();
+ document.body.classList.toggle('tablet',i===4);
+ window.scrollTo(0,0);
+ if(mode===5&&i!==5&&planReady)releasePlan();
+ if(i===4||i===5){S=null;cv.width=cv.height=1}
+ mode=i;
+ $('town').classList.toggle('hide',i!==5);$('fieldDesk').classList.toggle('hide',i!==4);$('scene').classList.toggle('hide',i===4||i===5);
+ if(i===4)FieldDesk.enter();
+ if(i===5)openPlans();
+ if(i!==5&&i!==4&&!renderQueued){renderQueued=true;requestAnimationFrame(frame)}
+ let air=i===0,catalog=i===2,map=i===3;pick.innerHTML='';
+ for(let k of air?(GAME?['cruise','delta']:['aircraft','cruise','delta']):catalog?Object.keys(names):[])pick.add(new Option(names[k],k));if(catalog)pick.value='saiga';
+ for(let [n,v]of Object.entries({panel:map,models:air||catalog,again:air||catalog,action:air||catalog,clock:!map&&i!==5,bar:air}))$(n).classList.toggle('hide',!v);
+ Array.from($('nav').children).forEach((e,j)=>e.classList.toggle('active',i===j));
+ $('tip').textContent=[GAME?'Выберите цель для повтора.':'Три варианта перехвата. Выберите цель для повтора.','Ускоренный цикл занимает 56 секунд. Цвет света меняется вместе с небом.','Потяните за модель, чтобы повернуть её. Колесо меняет масштаб.','Выберите поддержку и укажите место на карте. Колесо приближает, перетаскивание двигает карту.','','Потяните карту для перемещения. Колесо меняет масштаб.'][i];
+ restart();update();window.DronMenu?.sync()}
+function restart(){t=0;yaw=.94;pitch=.33;scale=1;frozen=false;$('action').textContent=mode===2?'Остановить вращение':'Пауза';if(mode===2&&['ak','saiga','shotgun','item0','item1','item2'].includes(pick.value)){yaw=1.54;pitch=.09;scale=1.31}}
+function update(msg=''){$('bank').textContent='ДЕМО  /  '+money+' ОЧК.';$('swap').textContent=sat?'Схема 1991':opened?'Спутник':'Спутник · 600';$('swap').disabled=!opened&&money<600;
+ $('art').classList.toggle('active',kind===400);$('avia').classList.toggle('active',kind===650);
+ $('send').disabled=!pin||!kind||kind>money;$('readout').textContent=msg||'Условные отметки без привязки к сохранению.'}
+$('swap').onclick=()=>{if(!opened){money-=600;opened=true}sat=!sat;update()};
+$('art').onclick=()=>{kind=400;update('Отметьте область на карте')};$('avia').onclick=()=>{kind=650;update('Отметьте область на карте')};
+$('send').onclick=()=>{money-=kind;pin=null;kind=0;update('Запрос принят в деморежиме')};
+const testGrid=[{id:'s',type:'EW',x:100,z:-145,active:true},{id:'r',type:'Radar',x:140,z:-145,active:true},{id:'a',type:'AA',x:103,z:-121,active:true}];
+let report=[];
+$('report').onclick=()=>{
+ marks=(marks+1)%5;testGrid[0].active=marks<2;
+ const drone=[null,{x:153,z:-145},{x:169,z:-145},{x:145,z:-145},{x:103,z:-110}][marks];
+ if(!marks)report=[];else{
+  report=report.filter(o=>o.active);
+  for(const o of testGrid)if(VitokRules.sense(drone,o,1,testGrid).mark&&!report.includes(o))report.push(o);
+ }
+ $('report').textContent=['Проверить разведку','Отключить РЭБ','Подлететь к радару','Подлететь к ПВО','Очистить'][marks];
+ update(['Карта очищена','Радар в 13 корпусах. Пока есть прикрытие, видна только РЭБ.','Помехи сняты. Автоматических отметок нет.','Радар обнаружен. До ПВО ещё далеко.','Обнаружена ПВО. Сводка обновлена.'][marks]);
+};
+$('reset').onclick=()=>{money=2000;opened=sat=false;marks=0;report=[];$('report').textContent='Проверить разведку';kind=0;pin=null;zoom=1;ox=oy=0;update()};
+$('again').onclick=restart;pick.onchange=restart;
+$('action').onclick=()=>{frozen=!frozen;$('action').textContent=mode===2?(frozen?'Вращать':'Остановить вращение'):(frozen?'Продолжить':'Пауза')};
+$('loop').onclick=()=>{loop=!loop;$('loop').classList.toggle('active',loop);if(mode===4)FieldDesk.clock(true)};
+let nowMin=1155;$('hour').oninput=()=>{nowMin=+$('hour').value;loop=false;$('loop').classList.remove('active');if(mode===4)FieldDesk.clock(true)};
+let rect;
+cv.onpointerdown=e=>{drag=[e.clientX,e.clientY,0];cv.setPointerCapture(e.pointerId)};
+cv.onpointermove=e=>{if(!drag)return;let dx=e.clientX-drag[0],dy=e.clientY-drag[1];drag=[e.clientX,e.clientY,drag[2]+Math.abs(dx)+Math.abs(dy)];
+ if(mode===2){yaw+=dx*.013;pitch=Math.max(-1.57,Math.min(1.57,pitch+dy*.013));frozen=true;$('action').textContent='Вращать'}
+ if(mode===3){ox+=dx*cv.width/cv.clientWidth;oy+=dy*cv.height/cv.clientHeight}};
+cv.onpointerup=e=>{if(drag&&drag[2]<6){if(mode===3&&rect){let [l,b,w]=rect,u=(e.offsetX*cv.width/cv.clientWidth-l)/w,v=(e.offsetY*cv.height/cv.clientHeight-b)/w;if(u>=0&&v>=0&&u<=1&&v<=1){pin=[u,v];update('Область выбрана')}}}drag=null};cv.onpointercancel=()=>drag=null;
+cv.onwheel=e=>{if(mode===2||mode===3)e.preventDefault();let k=Math.exp(-e.deltaY*.001);if(mode===2)scale=Math.max(.48,Math.min(2.4,scale*k));if(mode===3){zoom=Math.max(1,Math.min(5,zoom*k));if(zoom===1)ox=oy=0}};
+['Перехват','Небо','Модели','Карта','Планшет','DroneMaps'].forEach((l,i)=>{let b=document.createElement('button');b.textContent=l;b.onclick=()=>choose(i);$('nav').append(b)});
+let wall=0,renderQueued=false,drawnView=null;
+function frame(ms){
+ if(mode===5||mode===4){renderQueued=false;return}
+ requestAnimationFrame(frame);let dt=Math.min(.13,(ms-last)/1000);if(dt<(mode===2?.049:.031))return;last=ms;wall+=dt;
+ if(!frozen){t=(t+dt)%9.5;thumb+=dt};if(loop)nowMin=(nowMin+dt*1440/56)%1440;
+ let h=nowMin/60,time=[Math.floor(h),Math.floor(nowMin%60)].map(v=>String(v).padStart(2,'0')).join(':');$('hr').textContent=time;$('hour').value=Math.floor(nowMin);
+
+ let ratio=Math.min(1.6,devicePixelRatio||1,1536/cv.clientWidth),W=Math.round(cv.clientWidth*ratio),H=Math.round(cv.clientHeight*ratio);if(W!==cv.width||H!==cv.height){cv.width=W;cv.height=H}
+ if(mode===2){
+  const signature=[W,H,pick.value,yaw,pitch,scale,Math.floor(nowMin)].join('/');
+  if(frozen&&signature===drawnView)return;
+  drawnView=signature
+ }
+ c.fillStyle='#171c19';c.fillRect(0,0,W,H);
+ if(mode===0){stage().show(c,W,H,t,pick.value,h,thumb);$('bar').firstChild.style.width=t/9.5*100+'%';return}
+ if(mode===1){stage().landscape(c,W,H,h,wall);return}
+ if(mode===3){
+ let mobile=cv.clientWidth<=740,left=mobile?0:245*ratio,bot=mobile?155*ratio:0,w=Math.min(W-left,H-bot)*.98*zoom,l=left+(W-left-w)*.5+ox,b=(H-bot-w)*.5+oy;rect=[l,b,w];
+ if(plates[+sat].naturalWidth)c.drawImage(plates[+sat],l,b,w,w);
+ if(marks)for(let obj of report){let [u,v]=VitokRules.uv(obj.x+(obj.type==='AA'?-2:4),obj.z+2);
+ c.beginPath();for(let i=0;i<80;i++){let a=i*.085,k=1+.07*Math.sin(a*4)+.035*Math.sin(a*15);c.lineTo(l+w*(u+.026*k*Math.cos(a)),b+w*(v+.020*k*Math.sin(a)))}
+ c.strokeStyle=sat?'#ffe89a':'#ab3422';c.lineWidth=.0029*w;c.stroke();c.font='bold '+Math.max(14,w*.018)+'px Arial';c.fillStyle=c.strokeStyle;c.fillText(({AA:'ПВО',Radar:'РЛС',EW:'РЭБ'})[obj.type],l+w*(u+.029),b+w*v)}
+ if(pin){let x=l+pin[0]*w,y=b+pin[1]*w;c.lineWidth=3;c.strokeStyle='#ed4b32';c.beginPath();c.arc(x,y,13,0,Math.PI*2);c.moveTo(x-20,y);c.lineTo(x+20,y);c.moveTo(x,y-20);c.lineTo(x,y+20);c.stroke()}return}
+ let L=SkyCycle.lighting(h)[5].map(v=>v*.59+107),r=Math.min(W*.78,H*(mode===2&&['ak','saiga','shotgun'].includes(pick.value)?1.81:1.01))*scale;
+ if(mode===2){if(!frozen&&!drag)yaw+=dt*(pick.value==='saiga'?.19:.32);
+ const long=String(pick.value).startsWith('item')||['ak','saiga','shotgun'].includes(pick.value);
+ if(long){
+  let halo=c.createRadialGradient(W/2,H*.43,W*.07,W/2,H/2,W*.62);
+  halo.addColorStop(0,'#a1afbe');halo.addColorStop(.64,'#6a7a90');halo.addColorStop(1,'#364159');
+  c.fillStyle=halo;c.fillRect(0,0,W,H);
+  L=L.map(v=>.22*v+211);
+ }
+ c.strokeStyle=long?'#e7ebd813':'#313831';for(let i=0;i<W;i+=48){c.beginPath();c.moveTo(i,0);c.lineTo(i,H);c.stroke()}for(let j=0;j<H;j+=48){c.beginPath();c.moveTo(0,j);c.lineTo(W,j);c.stroke()}
+ if(long){c.save();c.shadowColor='#080a096f';c.shadowBlur=H*.045;c.shadowOffsetY=H*.043}
+ stage().draw(c,pick.value,W/2,H/2,r*.81,yaw,pitch,0,L);if(long)c.restore();return}
+
+}
+</script></body></html>

@@ -1,0 +1,109 @@
+/* Centred 9:11 stage over a full-bleed ambient layer. Only the controls occupy the central dial.
+   Their centres match the four gaze targets in the stereo renderer. */
+#fieldDesk #window[data-app="video"]{
+ --dd:min(96vw,96vh);--dd:min(96vw,96dvh);
+ --dd-button:clamp(42px,calc(.089 * var(--dd)),65px);
+ --dd-cyan:#26ffed;--dd-rose:#ff4767;
+ position:fixed;inset:0;margin:0;padding:0;width:100vw;height:100vh;height:100dvh;
+ max-width:none;max-height:none;overflow:hidden;border:0;border-radius:0;
+ background:#080912;color:#fff;box-shadow:none
+}
+#fieldDesk #window[data-app="video"] .winHead{
+ position:absolute;z-index:3;inset:0;display:block;margin:0;padding:0;
+ border:0;background:transparent;pointer-events:none
+}
+#fieldDesk #window[data-app="video"] .winHead>:not(#closeWindow){display:none}
+#fieldDesk #window[data-app="video"] #pane{position:absolute;inset:0;display:flex;min-height:0;padding:0;overflow:hidden}
+.ddFeed{
+ position:relative;display:grid;place-items:center;flex:1;overflow:hidden;touch-action:none;user-select:none;isolation:isolate;
+ color:#fff;text-shadow:0 1px 3px #000b,0 1px 7px #0006;font-variant-numeric:tabular-nums
+}
+.ddFeed>:is(canvas,video,.ddFrame){
+ position:absolute;inset:0;margin:auto;object-fit:cover;object-position:center;touch-action:none;
+ width:min(100vw,81.818182vh);height:min(122.222222vw,100vh);
+ width:min(100vw,81.818182dvh);height:min(122.222222vw,100dvh);
+ pointer-events:none;filter:none;image-rendering:auto;z-index:0
+}
+.ddFeed>canvas.ddAmbient{z-index:-1;width:100%;height:100%;object-fit:cover}
+.ddFeed>.ddFrame{z-index:1}
+.ddBadge{
+ position:absolute;right:0;bottom:0;box-sizing:border-box;width:35.5%;height:8.25%;
+ display:flex;align-items:center;justify-content:center;gap:.35em;
+ line-height:1;font-size:min(4vw,3.272727vh);font-size:min(4vw,3.272727dvh);font-weight:620;
+ border-top-left-radius:.60em;background:#111421;color:#fff;white-space:nowrap;letter-spacing:-.01em;
+ text-shadow:none
+}
+.ddBadge svg{flex:none;width:1em;height:1em;color:#bcfffa;filter:drop-shadow(0 0 .25em #36ded7ab)}
+@media (max-aspect-ratio: 1/1){
+ .ddFeed .ddTrack{top:78%}
+ .ddFeed .ddSocial{gap:calc(.017 * var(--dd))}
+}
+body.stereoMenu #fieldDesk #window[data-app="video"] .ddFeed>video{visibility:visible}
+.ddFeed [hidden]{display:none}
+.ddDial{position:relative;width:var(--dd);height:var(--dd);z-index:1;pointer-events:none;line-height:1.15}
+.ddEmpty{position:absolute;inset:46% 25% auto;text-align:center;color:#fff;font-size:clamp(13px,calc(.032 * var(--dd)),22px);font-weight:620}
+.ddMast{
+ position:absolute;top:69%;left:25%;right:32%;display:flex;align-items:center;gap:2.8%;transform:translateY(-50%);
+ font-size:clamp(13px,calc(.034 * var(--dd)),24px);white-space:nowrap;letter-spacing:-.03em;
+ --tile:clamp(21px,calc(.059 * var(--dd)),45px)
+}
+.ddMast strong{font-weight:780}
+.ddMast .appface{box-shadow:none;background:none;overflow:visible;filter:drop-shadow(0 1px 3px #0008)}
+.ddMast .appface::after{display:none}
+.ddMast .appface svg{width:120%;height:120%}
+.ddSocial{
+ position:absolute;left:75%;top:43%;transform:translate(-50%,-50%);display:grid;justify-items:center;
+ gap:calc(.026 * var(--dd));filter:drop-shadow(0 1px 3px #0008)
+}
+.ddSocial>div{display:grid;justify-items:center;gap:2px}
+.ddSocial svg{display:block;width:clamp(18px,calc(.047 * var(--dd)),36px);aspect-ratio:1}
+.ddSocial>div:first-child svg{color:var(--dd-rose)}
+.ddSocial output{font-size:clamp(11px,calc(.024 * var(--dd)),17px);font-weight:720;line-height:1}
+.ddTrack{position:absolute;inset:76% 25% auto;height:clamp(2px,calc(.005 * var(--dd)),4px);border-radius:8px;overflow:hidden;background:#ffffff57;box-shadow:0 1px 3px #0005}
+#fieldDesk .ddTrack i{display:block;height:100%;background:var(--dd-cyan);transform:scaleX(0);transform-origin:left}
+.ddControls{position:absolute;inset:0}
+#fieldDesk #window[data-app="video"] :where(.ddControls button,#closeWindow){
+ position:absolute;display:grid;place-items:center;left:50%;top:50%;transform:translate(-50%,-50%);
+ pointer-events:auto;width:var(--dd-button);height:var(--dd-button);padding:0;margin:0;
+ background:transparent;border:0;color:#fff;border-radius:50%;font-size:0;
+ filter:drop-shadow(0 1px 3px #0009)
+}
+#fieldDesk #window[data-app="video"] :where(.ddControls button,#closeWindow)::before{
+ content:"";position:absolute;inset:8%;border-radius:50%;background:#08091222;border:1px solid #ffffff94
+}
+#fieldDesk #window[data-app="video"] :where(.ddControls button,#closeWindow):is(:active,:focus-visible)::before{
+ background:#26ffed38;border-color:var(--dd-cyan)
+}
+#fieldDesk #window[data-app="video"] #closeWindow{left:calc(50% + .25 * var(--dd));top:calc(50% + .177 * var(--dd))}
+#fieldDesk #window[data-app="video"] #closeWindow i{font-size:calc(.4 * var(--dd-button))}
+#fieldDesk #window[data-app="video"] .ddControls button:first-child{left:13.8%}
+#fieldDesk #window[data-app="video"] .ddControls button:last-child{left:86.2%}
+#fieldDesk #window[data-app="video"] .ddControls button:nth-child(2){top:86.2%}
+#fieldDesk .ddControls button::after{content:"";position:absolute;display:block;box-sizing:border-box}
+#fieldDesk .ddControls button:is(:first-child,:last-child)::after{
+ width:23%;height:23%;border-top:calc(.052 * var(--dd-button)) solid;border-right:calc(.052 * var(--dd-button)) solid;
+ transform:translateX(-15%) rotate(45deg);border-radius:1px
+}
+#fieldDesk .ddControls button:first-child::after{transform:translateX(15%) rotate(225deg)}
+#fieldDesk .ddControls button:nth-child(2)::after{
+ width:24%;height:31%;border-inline:calc(.08 * var(--dd-button)) solid
+}
+#fieldDesk .ddPaused .ddControls button:nth-child(2)::after{
+ width:28%;height:34%;border:0;background:currentColor;clip-path:polygon(0 0,100% 50%,0 100%);transform:translateX(9%)
+}
+.ddControls button:disabled{opacity:.32}
+
+/* The same control retries playback when audible autoplay was denied. */
+#fieldDesk #window[data-app="video"] .ddPaused .ddControls button:nth-child(2)::before{
+ background:#0b0f1ed9;border-color:#fff
+}
+.ddWatch{display:none}
+.ddPaused .ddWatch{
+ display:block;position:absolute;top:calc(86.2% + .52 * var(--dd-button));left:50%;transform:translateX(-50%);
+ color:#fff;font-size:clamp(10px,calc(.024 * var(--dd)),16px);font-weight:650;
+ line-height:1;text-shadow:0 1px 5px #000;white-space:nowrap;pointer-events:none
+}
+
+.ddAuthor{position:absolute;display:flex;align-items:center;gap:.45em;left:28%;top:20%;transform:translateY(-50%);font-size:clamp(12px,calc(.03 * var(--dd)),22px);font-weight:680;filter:drop-shadow(0 1px 3px #0008)}
+.ddAuthor img{display:block;width:1.9em;height:1.9em;border-radius:50%;border:1px solid #fff9}
+.bananaFace{display:inline-block;width:1.36em;height:1.36em;margin-right:.42em;border-radius:50%;vertical-align:middle;border:1px solid #fffa}

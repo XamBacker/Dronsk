@@ -1,0 +1,23 @@
+<section id="fieldDesk" class="hide" aria-label="Рабочий стол планшета">
+<div id="skyline" aria-hidden="true"></div>
+<div class="statusline">
+<button id="shelf" aria-label="Разделы" title="Разделы" aria-haspopup="dialog"><i data-ink="apps"></i></button>
+<div class="signal" aria-label="Индикаторы планшета"><svg aria-hidden="true" viewBox="0 0 24 20"><path stroke="currentColor" stroke-width="3.5" d="M3 18v-4m6 4v-8m6 8V6m6 12V2"/></svg><i data-ink="wifi"></i><span id="devicePercent">—</span><i id="deviceMeter" aria-hidden="true"><i></i></i><button id="fullTablet" aria-label="Во весь экран" title="Во весь экран"><i data-ink="expand"></i></button></div>
+</div>
+<button id="faceTime" aria-label="Игровое время и смена суток">
+<time id="mainTime">19:15</time>
+<span class="dayline"><span id="smallSun"></span><span id="skyPhase">Вечер</span><span class="spacerDot"></span><span id="gameDay">День 1</span></span>
+</button>
+<div id="widgetPair">
+<button id="fpvBank" aria-label="FPV Банк"><i data-ink="bank"></i><span>FPV Банк</span><strong id="creditHome">—</strong></button>
+<button id="stock" aria-label="Запасы. Открыть ДронМаркет"><span id="supplies"></span></button>
+</div>
+<div class="dock" id="dock" role="group" aria-label="Приложения"></div>
+<div id="placeTag"><i data-ink="pin"></i>Дронск</div>
+<button id="gesture" title="Разделы" aria-label="Все разделы"></button>
+<dialog id="window" aria-labelledby="windowTitle">
+<div class="winHead"><div id="appBadge"></div><h2 id="windowTitle"></h2><span id="topCredits" class="points"></span><button aria-label="Закрыть" id="closeWindow"><i data-ink="cross"></i></button></div>
+<div id="pane"></div><div id="winBar"></div>
+</dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+</section>

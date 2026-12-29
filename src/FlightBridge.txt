@@ -1,0 +1,207 @@
+// Keep the local map adapter private to the original engine.
+let surfaceWorld,advanceFleet,soundBank;
+const Terrain={
+ edge:950,level:(x,z)=>surfaceWorld.floor(x,z),cut:()=>0,
+ // Only the mapped lake is wet. Road cuts can also have negative heights.
+ altitude:p=>p.y,floor:(x,y,z)=>surfaceWorld.lakeDepth?.(x,z)??0
+};
+const Sound={event(tag,pan){soundBank?.play(tag==='bigBlast'?'umpk':'blast',pan)}};
+const Lake={depth:(x,z)=>surfaceWorld.lakeDepth?.(x,z)??Math.max(0,-Terrain.level(x,z))};
+const hitMap={lake:Lake,yards:[],ceiling(x,z,d){
+ let y=surfaceWorld.roof(x,z);
+ for(const k of [-d,d])y=Math.max(y,surfaceWorld.roof(x+k,z),surfaceWorld.roof(x,z+k));
+ return y
+},hit:p=>surfaceWorld.hit(p.x,p.y+Terrain.level(p.x,p.z),p.z)?'Столкновение':false};
+const advance=(cars,dt)=>advanceFleet(cars,dt);
+function flightBridge(world,audio,pool,starts=[]){
+ const recorder=Replay.create();
+ hitMap.yards=starts.map(t=>({...t,yaw:Math.PI-t.yaw}));
+ surfaceWorld=world;soundBank=audio;
+ const poses=new WeakMap(),extraBodies=new Map(),moving=[],scrap=[];
+ // Use Vitok's deterministic verge pools and single-round scattering.
+ function scatter(p,seed){
+  if(!world.verges){
+   const tracks=[p.rail,...p.spurs.flatMap(t=>Geo.runs(t))];
+   const sites=p.groups.flatMap(g=>[g.v,...g.targets]);
+   Race.streets=p.edges.map(e=>{
+    const a=e.a,b=e.b,yaw=Math.atan2(b[0]-a[0],b[1]-a[1]);
+    return {width:[9,6.6,4.6,3.8][e.i],length:e.w,
+     sample(q,d){q.x=a[0]+Math.sin(yaw)*d;q.z=a[1]+Math.cos(yaw)*d;q.yaw=yaw}}
+   });
+   world.verges={...hitMap,verge(x,z,r){
+    const t=[x,z];
+    if((p.blockade||[]).some(w=>Math.hypot(w.x-x,w.z-z)<r+5))return false;
+    if(world.roadNear(t,r+1.6)||!VitokStarts.clear(p,x,z,r+1)||Geo.bank(p,t)<r+1)return false;
+    if(Geo.distanceTo(t,tracks)<r+3||sites.some(a=>Geo.dist(a,t)<r+5))return false;
+    return true
+   }}
+  }
+  return Wrecks.create(world.verges,seed).map(v=>({x:v.x,y:world.floor(v.x,v.z),z:v.z,yaw:Math.PI-v.yaw,kind:v.type,birth:-60,static:true}))
+   .concat((p.blockade||[]).map(w=>({...w,y:world.floor(w.x,w.z)})))
+ }
+ function extra(c){
+  let key=c.cargo?c.cargo+'-cargo':c.jam?'aerial':null;
+  if(!key)return;
+  const id=c.kind+key;
+  if(!extraBodies.has(id)){
+   const v=pool.fixture(c,true),data=new Float32Array(v.length/6*7);
+   for(let j=0,i=0;j<v.length;j+=6,i+=7){data[i]=-v[j];data[i+1]=v[j+1];data[i+2]=-v[j+2]}
+   extraBodies.set(id,Contact.surface({triangles:data.length/21,buckets:[{data,size:data.length}]}))
+  }
+  return extraBodies.get(id)
+ }
+ function convert(q){
+  let c=poses.get(q);
+  if(!c){c={type:q.kind,actor:q,extra:extra(q)};poses.set(q,c)}
+  c.x=q.x;c.z=q.z;c.yaw=Math.PI-(q.yaw||0);c.worldY=q.y;c.y=q.y-Terrain.level(q.x,q.z);c.speed=q.speed||0;c.friendly=q.friendly;
+  c.pan=-(q.pan||0);c.flare=q.flare;c.shotPose=q.shotPose;c.clock=q.clock||0;c.pitch=q.pitch||0;c.roll=q.roll||0;
+  c.boosted=q.boosted;c.wheelTravel=q.wheelTravel;c.wheelTurn=q.wheelTurn;
+  // The actual vertical speed at the hit also drives the replay.
+  if(q.kind===8)c.climb=q.climb??0;
+  if(q.debris)c.debris={...q.debris,type:q.kind,yaw:Math.PI-q.debris.yaw};
+  if(q.fragments)c.fragments=q.fragments;c.backing=q.backing;
+  return c
+ }
+ function localCars(cars){
+  moving.length=0;moving.air=null;
+  for(let q of cars){const c=convert(q);if(q.kind===8)moving.air=c;else moving.push(c)}
+ }
+ function begin(r){
+  const home=r.home,a=r.cam;
+  recorder.reset();Race.setVelocity(r.cruise/3.6);
+  r.look={yaw:a.yaw,pitch:0,roll:0};
+  r.pilot={origin:{x:home.x,y:home.y-world.floor(home.x,home.z),z:home.z,yaw:Math.PI-a.yaw},
+   pos:{x:a.x,y:a.y-world.floor(a.x,a.z),z:a.z},speed:0,roll:0,phase:'flight',pierce:r.pack.load===2,
+   yaw:Math.PI-a.yaw,pitch:0,cloud:null,show:Aftershock.plan((Math.random()*0xffffffff)>>>0,r.hits),wrecks:scrap};
+  r.cam.roll=0;r.cam.grain=0
+ }
+ function step(r,dt,tick,sensor){
+  const a=r.cam,m=r.pilot,point=m.pos,look=r.look,prior=m.pitch,age=r.t;
+  if(age<0){tick(dt);return}
+  const elapsed=Math.min(dt,Math.max(0,age));
+  const turn=Race.wrap(Math.PI-look.yaw-m.yaw),k=1-Math.exp(-elapsed*(sensor?47:19));
+  const pitch=Race.clamp(look.pitch,-1.15,1.08);
+  let result;
+  if(age<=Race.liftTime){
+   m.yaw=Race.wrap(Math.PI-look.yaw);m.pitch=pitch;m.roll=look.roll||0;
+   if(r.assault){
+    // Blend this frame's roof displacement into flight. A turn, stop or
+    // reverse must never rescale the distance already flown.
+    const c=r.assault.pickup,x=c.x,z=c.z,y=c.y,h=point.y+Terrain.level(point.x,point.z);
+    tick(dt);
+    const u=age/Race.liftTime,v=(age-elapsed)/Race.liftTime;
+    const k=dt>0?(u*u+u*v+v*v)*elapsed/(3*dt):0;
+    const d=r.cruise/3.6*k*dt;
+    point.x+=(c.x-x)*(1-k)+Math.sin(m.yaw)*d;
+    point.z+=(c.z-z)*(1-k)+Math.cos(m.yaw)*d;
+    const rise=7.8*(u*u*(3-2*u)-v*v*(3-2*v));
+    point.y=h+(c.y-y)*(1-k)+rise-Terrain.level(point.x,point.z);
+    m.speed=c.speed+(r.cruise/3.6-c.speed)*u*u
+   }else{m.speed=Race.takeoff(point,m.origin,age);tick(dt)}
+  }else{
+   m.yaw=Race.wrap(m.yaw+turn*k);m.pitch+=(pitch-m.pitch)*k;
+   m.roll+=((look.roll||0)-m.roll)*k;
+   m.speed=Race.turnSpeed(m.speed,turn*k,m.pitch-prior,(prior+m.pitch)*.5,elapsed);
+   localCars(r.traffic.cars);scrap.length=0;
+   for(const w of r.wrecks)if(w.kind!=null)scrap.push(convert(w));
+   advanceFleet=(cars,t)=>{tick(t);localCars(r.traffic.cars)};
+   result=Race.flight(point,m.yaw,m.pitch,elapsed,moving,hitMap,m);
+   if(!result)Aftershock.advance(m,age-Race.liftTime,elapsed);
+   advanceFleet=null
+  }
+  a.x=point.x;a.y=point.y+Terrain.level(a.x,point.z);a.z=point.z;r.speed=m.speed*3.6;
+  const at=Aftershock.age(m),shake=Aftershock.shake(at,a.vr),gust=Aftershock.gust(m.cloud,at,a.vr);
+  a.yaw=Race.wrap(Math.PI-m.yaw-(shake?.[0]||0)+(gust?.yaw||0));
+  a.pitch=m.pitch+(shake?.[1]||0)+(gust?.pitch||0)-(-.045+.13*Math.min(1,age/Race.liftTime));
+  a.roll=m.roll+(gust?.roll||0);
+  a.grain=Race.noise(point,m.origin)*(.35+.65*Math.min(1,age/Race.liftTime));
+  if(age<=Race.liftTime)localCars(r.traffic.cars);
+  {
+   m.cars=moving;m.t=r.total;recorder.record(m,result?.contactTime??elapsed,!!result);
+  }
+  if(result?.car)result.car=result.car.actor;
+  return result
+ }
+ // A clip has its own time base. Replaying a shot only samples the captured
+ // poses. The live score, the road simulation and the clock never rewind.
+ function crash(r,q,staticObject=false,blocked=false){
+  const contact=staticObject?{type:0,actor:q,x:q.x,z:q.z,yaw:0,speed:0,fixed:true}:poses.get(q);
+  if(contact.type===8)contact.clock=r.total;
+  // A deflected shot must not schedule a skid or leave a wreck.
+  const clip=recorder.finish(r.pilot,blocked?{...contact,fixed:true}:contact,hitMap);
+  clip.fixed=staticObject;clip.blocked=blocked;
+  if(staticObject&&q.type==='Radar-B'){clip.center.ground=q.y;clip.center.high=true}
+  clip.actorModel=q;clip.load=r.pack.load;
+  const c={...contact},w={x:c.x,z:c.z,y:q.y,kind:staticObject?null:q.kind,yaw:Math.PI-c.yaw,birth:r.total,origin:staticObject?null:c,edgeId:q.edgeId};
+  if(!blocked)r.wrecks.push(w);
+  r.clip=clip;r.replayWreck=w;
+  return w
+ }
+ function play(r,elapsed,angle=0){
+  const clip=r.clip,w=r.replayWreck,shot=Replay.frame(clip,elapsed,hitMap,angle),v=shot.pos;
+  r.playback=shot;r.elapsed=elapsed;
+  Object.assign(r.cam,{x:v.x,y:v.y+world.floor(v.x,v.z),z:v.z,yaw:Math.PI-shot.yaw,pitch:shot.pitch,
+   roll:shot.roll||0,grain:shot.grain||0,blast:shot.blast,fov:2*Math.atan(r.cam.vr?.68:.515)});
+  w.birth=r.total-shot.age;
+  if(shot.age<0){w.impacted=false;return}
+  if(clip.drop){
+   const b=shot.cars.air;
+   w.air=true;w.x=b.x;w.z=b.z;w.y=b.worldY;w.yaw=Math.PI-b.yaw;w.roll=b.roll;w.pitch=b.pitch;
+   w.falling=shot.age<clip.drop.time;w.rotorTime=b.rotorTime??0;w.fragments=b.fragments;
+   if(!w.falling&&!w.impacted){w.impacted=true;return w}
+  }else if(clip.center.secondary&&shot.age>=.63&&!w.impacted){w.impacted=true;return w}
+ }
+ function settle(r){
+  if(!r.clip)return;
+  const w=r.replayWreck;
+  if(r.clip.drop&&!r.clip.drop.settled){
+   const i=r.wrecks.indexOf(w);if(i>=0)r.wrecks.splice(i,1)
+  }else{
+   play(r,r.clip.total);wreckPose(w,r.total-w.birth);
+   // A settled wreck no longer needs to retain the intercepted vehicle's route.
+   w.origin=null;
+  }
+  r.cam.blast=null;r.cam.fov=2*Math.atan(r.cam.vr?.80:.62);
+  r.clip=r.playback=r.replayWreck=null;r.elapsed=0
+ }
+ function drawPlayback(items,r,fx,city){
+  const clip=r.clip,shot=r.playback;
+  if(!shot)return;
+  const age=shot.age;
+  if(shot.drone)pool.drawQuad(items,shot.drone,shot.t,1,clip.load);
+  if(clip.fixed&&age<0){
+   const q=clip.actorModel;
+   items.push({mesh:pool.object(q.type),x:q.x,y:q.y,z:q.z,yaw:q.yaw||0,hot:1});
+  }
+  for(const frame of shot.cars){
+   const src=frame.source;
+   if(!src||age>=.175&&clip.nearby?.includes(src)||src===clip.actorModel&&age>=.175&&!clip.blocked)continue;
+   const d=Math.hypot(frame.x-r.cam.x,frame.z-r.cam.z);
+   if(d>295)continue;
+   const q={kind:frame.type,x:frame.x,z:frame.z,y:frame.worldY,
+    speed:frame.speed,edgeId:frame.edgeId,backing:frame.backing,steer:frame.steer,
+    yaw:Math.PI-frame.yaw,pitch:frame.pitch,roll:frame.roll,pan:-(frame.pan||0),
+    friendly:frame.friendly,cargo:src.cargo,jam:src.jam,flare:frame.flare,shotPose:frame.shotPose,wheelTravel:frame.wheelTravel,wheelTurn:frame.wheelTurn};
+   if(age>0)q.y+=world.floor(frame.x,frame.z)-world.floor(src.x,src.z);
+   pool.draw(items,q,d,shot.t,fx,city)
+  }
+  const b=shot.cars.air;
+  if(b&&(!clip.drop||age<0)){
+   pool.draw(items,{kind:8,x:b.x,y:b.worldY,z:b.z,yaw:Math.PI-b.yaw,pitch:b.pitch,roll:b.roll,
+    airPlan:b.actor,age:(b.actor?.age??0)+Math.min(0,age)},0,shot.t)
+  }
+ }
+ function wreckPose(w,age){
+  if(!w.origin||w.air)return;
+  const c=w.origin;
+  if(c.type===8){
+   w.y=Math.max(world.floor(w.x,w.z),c.worldY-4.9*age*age);w.roll=Math.min(.38,age*.26);return
+  }
+  const pos=Wrecks.pose({...c},c,age);
+  w.x=pos.x;w.z=pos.z;w.yaw=Math.PI-pos.yaw;w.roll=-(pos.tumble||0);
+  w.y=(w.edgeId!=null&&age<.05?c.worldY:world.floor(w.x,w.z)+Math.min(.33,Math.max(c.worldY-world.floor(c.x,c.z),0)))+(pos.rise||0);
+  if(w.edgeId!=null&&c.worldY-world.floor(c.x,c.z)>.65)w.y=world.road(w.x,w.z,w.edgeId)+(pos.rise||0);
+  w.detached=pos.detached;if(pos.debris)w.debris={...pos.debris,kind:7,y:world.floor(pos.debris.x,pos.debris.z)+(pos.debris.rise||0),roll:-(pos.debris.tumble||0),yaw:Math.PI-pos.debris.yaw}
+ }
+ return {begin,step,crash,play,settle,drawPlayback,scatter,wreckPose,fx:Aftershock}
+}

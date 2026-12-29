@@ -1,0 +1,10 @@
+<section id="play" class="hide" aria-label="Сцена игры">
+<canvas id="flight" width="640" height="360" aria-hidden="true"></canvas>
+<canvas id="osd" aria-label="Полёт. Джойстик справа, также доступны мышь, клавиатура и управление головой"></canvas>
+<button id="pauseGame" aria-label="Пауза"><svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor"><rect x="4" y="3" width="4" height="14" rx="1"/><rect x="12" y="3" width="4" height="14" rx="1"/></svg></button>
+<button type="button" id="shootGame" aria-label="Огонь" aria-keyshortcuts="Space Enter">Огонь</button>
+</section>
+<dialog id="mission" aria-labelledby="missionTitle">
+<div id="captionRow"><span id="missionStamp">ДРОНСК</span><button aria-label="Закрыть" id="dismiss">×</button></div>
+<div id="mBody"></div>
+</dialog>
