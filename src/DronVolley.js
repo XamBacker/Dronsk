@@ -314,11 +314,14 @@ function boltPhase(r){
 // light share a single shaded copy. Only the weapon receives this shadow.
 function shadowStep(hour){
  const distance=Math.abs((hour+24)%24-13);
+ // Use the unmodified artwork from 09:00 to 17:00. Fade into the old
+ // twilight curve over 90 minutes on either side, meeting it at step 6.
+ if(distance<5.5)return Math.round(max(0,distance-4)*16)/4;
  return Math.round(12*ease((distance-4)/3)+18*ease((distance-6.8)/1.4))
 }
 function sprite(s,night,step){
  if(night)step=-1;
- if(!G.document||!s.img.width||!Number.isFinite(step))return s.img;
+ if(step===0||!G.document||!s.img.width||!Number.isFinite(step))return s.img;
  if(s.shadeStep===step)return s.shaded;
  const dst=s.shaded??=G.document.createElement('canvas');
  if(dst.width!==s.img.width||dst.height!==s.img.height){
@@ -334,8 +337,9 @@ function sprite(s,night,step){
   const shade=c.createLinearGradient(0,y(.12),0,y(.68));
   const warm=Math.round(10*ease(step/12)*ease((30-step)/18));
   const ink=(2+warm)+',5,'+Math.round(9-.35*warm)+',';
-  shade.addColorStop(0,'rgba('+ink+(.23+.64*step/30)+')');
-  shade.addColorStop(1,'rgba('+ink+(.49+.46*step/30)+')');
+  const fade=ease(step/6);
+  shade.addColorStop(0,'rgba('+ink+((.23+.64*step/30)*fade)+')');
+  shade.addColorStop(1,'rgba('+ink+((.49+.46*step/30)*fade)+')');
   c.globalCompositeOperation='source-atop';c.fillStyle=shade;
   c.fillRect(0,0,dst.width,dst.height);c.globalCompositeOperation='source-over';
  }else{

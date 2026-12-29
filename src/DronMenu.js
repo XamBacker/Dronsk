@@ -125,25 +125,80 @@ function svgImage(k,node){
  const src=node.outerHTML.replace(/^<svg([^>]*)>/,(_,a)=>'<svg xmlns="http://www.w3.org/2000/svg" width="228" height="'+height+'"'+a.replace(/ (?:width|height|xmlns)="[^"]*"/g,'')+'>');
  const im=new Image;images.set(k,im);im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(src)
 }
-// The two VR views share the desktop panorama. Bake the skyline only on
-// palette changes. The sun and moon still follow the clock on every frame.
-let backgroundSource,wall,loadingSky=false,wallSlot=-1;
-function wallpaper(){
+// Rasterize one shared sheet per palette. In panorama coordinates it holds
+// the hills (0..624), smoke and quad tiles, then the foreground (960..1600).
+let backgroundSource,wall,backdrop,loadingSky=false,wallSlot=-1,driftFrame=-1;
+const plumes=[],quads=[];
+function skySheet(src){
+ const defs=src.slice(0,src.indexOf('</defs>')+7);
+ const clouds=src.slice(src.indexOf('<g class="frontClouds">'),src.indexOf('<g id="dayStar">'));
+ const land=src.slice(src.indexOf('</g>',src.indexOf('id="moonStar"'))+4);
+ const [hills,motion,town]=land.split(/<!--(?:drift|town)-->/);
+ let sprites='';
+ for(const [tag,x,y,i] of motion.matchAll(/<g class="fieldSmoke"[^>]+translate\((\S+) (\S+)\)"><g id="smokeMotion(\d+)">.*?<\/g><\/g>/g)){
+  plumes[i]={x:+x,y:+y};
+  sprites+=tag.replace(/translate\([^)]+\)/,'translate('+(i*224+160)+' 856) scale(.7)')
+ }
+ for(const [tag,i,x,y] of motion.matchAll(/<g id="airMotion(\d+)"><g transform="translate\((\S+) (\S+)\) .*?<\/g><\/g>/g)){
+  quads[i]={x:+x,y:+y};
+  sprites+=tag.replace(/translate\([^)]+\)/,'translate('+(i*160+80)+' 912)')
+ }
+ const sheet=defs.replace('1600 960','1600 1600').replace('<svg ','<svg width="1400" height="1400" ')+
+  clouds+hills+sprites+'<g transform="translate(0 640)">'+town.replace('</svg>','</g></svg>');
+ // Some Canvas SVG decoders paint object-bounds radial gradients solid
+ // black. A transformed unit circle keeps the fog and river glint portable.
+ return sheet.replace(/<radialGradient /g,'<radialGradient gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" ')
+  .replace(/<ellipse ([^>]*?)cx="([^"]+)" cy="([^"]+)" rx="([^"]+)" ry="([^"]+)" fill="url\(#/g,
+   (_,attrs,x,y,w,h)=>'<circle '+attrs+'transform="translate('+x+' '+y+') scale('+w+' '+h+')" r="1" fill="url(#')
+}
+function paintSky(g,seconds){
+ g.save();g.translate(-704,-420);g.scale(1408/1600,906/960);
+ g.drawImage(wall,0,0,1400,546,0,0,1600,624);
+ for(let i=0;i<plumes.length;i++){
+  const v=plumes[i],[shear,scale]=Horizon.drift(i,seconds,true);
+  g.save();g.translate(v.x,v.y);g.transform(1,0,shear,scale,0,0);
+  g.drawImage(wall,i*196,553,196,210,-160/.7,-224/.7,224/.7,240/.7);g.restore()
+ }
+ g.save();g.translate(888,442);g.scale(.47,.44);
+ for(let i=0;i<quads.length;i++){
+  const v=quads[i],[dx,dy]=Horizon.drift(i,seconds,false);
+  g.drawImage(wall,i*140,763,140,70,v.x+dx-80,v.y+dy-40,160,80)
+ }
+ g.restore();
+ g.drawImage(wall,0,840,1400,560,0,320,1600,640);
+ g.restore()
+}
+// Both eyes sample the same frame at 20 Hz. A shop window occludes the
+// formation and the central valley, so reuse the last view until it closes.
+function wallpaper(live=true){
+ const frame=Math.floor(stamp/50);
+ if(!backdrop){backdrop=doc.createElement('canvas');backdrop.width=backdrop.height=952}
+ if(driftFrame<0||live&&frame!==driftFrame){
+  driftFrame=frame;
+  renderBackdrop(backdrop.getContext('2d'),frame*.05)
+ }
+ g.drawImage(backdrop,-476,-476)
+}
+function renderBackdrop(g,seconds){
+ g.setTransform(1,0,0,1,476,476);
  const hr=nowMin/60,slot=Math.floor(nowMin/5);
- if(!backgroundSource)backgroundSource=Horizon.scenery();
+ if(!backgroundSource)backgroundSource=skySheet(Horizon.scenery());
  if(G.Image&&!loadingSky&&slot!==wallSlot){
   const el={style:{setProperty(k,v){this[k]=v}},querySelector(){return {style:{},setAttribute(){}}}};
   Horizon.colorize(el,hr);
-  const defs=backgroundSource.slice(0,backgroundSource.indexOf('</defs>')+7);
-  const clouds=backgroundSource.slice(backgroundSource.indexOf('<g class="frontClouds">'),backgroundSource.indexOf('<g id="dayStar">'));
-  const town=backgroundSource.slice(backgroundSource.indexOf('</g>',backgroundSource.indexOf('id="moonStar"'))+4);
-  const svg=(defs+clouds+town).replace('<svg ','<svg width="1400" height="900" ').replace(/var\((--p\d+)\)/g,(_,k)=>el.style[k]);
+  const svg=backgroundSource.replace(/var\((--p\d+)\)/g,(_,k)=>el.style[k]);
   loadingSky=true;wallSlot=slot;
   const pic=new Image();
-  pic.onload=()=>{wall=pic;loadingSky=false};
+  pic.onload=()=>{
+   if(!wall){wall=doc.createElement('canvas');wall.width=wall.height=1400}
+   const ctx=wall.getContext('2d');
+   ctx.clearRect(0,0,1400,1400);ctx.drawImage(pic,0,0);
+   driftFrame=-1;
+   loadingSky=false;pic.onload=null
+  };
   pic.onerror=()=>{loadingSky=false};
   pic.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
-  if(pic.complete&&pic.naturalWidth){wall=pic;loadingSky=false}
+  if(pic.complete&&pic.naturalWidth)pic.onload?.()
  }
  const colors=$('skyline').style;
  const p=i=>colors.getPropertyValue?.('--p'+i)||colors['--p'+i]||'#2f4c70';
@@ -158,11 +213,11 @@ function wallpaper(){
   for(let i=1;i<76;i++)g.fillRect(298*sin(i*155),-131+132*sin(i*91),1,1)
  }
  const glow=g.createRadialGradient(x,y,0,x,y,day?154:62);
- glow.addColorStop(0,day?'#fffbdfee':'#e6f4ff80');glow.addColorStop(1,'#ffe0ad00');
+ glow.addColorStop(0,day?p(4):'#e6f4ff80');glow.addColorStop(1,'#ffe0ad00');
  g.fillStyle=glow;g.fillRect(x-156,y-156,312,312);
- g.fillStyle=day?'#fffde5':'#e4f2ff';g.beginPath();g.arc(x,y,day?20:14,0,PI*2);g.fill();
+ g.fillStyle=day?p(12):'#e4f2ff';g.beginPath();g.arc(x,y,day?38:14,0,PI*2);g.fill();
  if(!day){g.fillStyle=p(1);g.beginPath();g.arc(x+5,y-4,12,0,PI*2);g.fill()}
- if(wall)g.drawImage(wall,-704,-459,1408,906);
+ if(wall)paintSky(g,seconds);
  const tint=g.createLinearGradient(0,-270,0,270);
  tint.addColorStop(0,'#00082052');tint.addColorStop(.42,'#040d1c10');tint.addColorStop(.76,'#060b21c9');tint.addColorStop(1,'#04091cf2');
  g.fillStyle=tint;g.fillRect(-476,-476,952,952)
@@ -334,7 +389,7 @@ function market(m){
   if(style==='basket'){glyph('bag',x-66,y,25,fg);text(label,x+16,y,size,fg,w-56,650)}
   else text(label,x,y-(chosen?2:0),size,fg,w-16,chosen||main?700:600)
  }
- wallpaper();
+ wallpaper(false);
  g.fillStyle='#180e32a6';g.fillRect(-476,-476,952,952);
  box(0,-12,786,768,'#faf9fc',null,38);
  const top=wash(0,-340,786,112,'#c326b5','#7422c8');

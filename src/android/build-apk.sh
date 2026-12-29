@@ -42,7 +42,7 @@ cp "$game" "$assets/index.html"
 sed 's/<manifest /<manifest package="ru.vitok.fpv" /' "$src/AndroidManifest.xml" >"$tmp/AndroidManifest.xml"
 "$tools/aapt2" compile --dir "$src/res" -o "$tmp/res.zip"
 "$tools/aapt2" link -I "$platform" --manifest "$tmp/AndroidManifest.xml" \
-    --min-sdk-version 26 --target-sdk-version 36 --version-code 85 --version-name 0.60.6 \
+    --min-sdk-version 26 --target-sdk-version 36 --version-code 89 --version-name 0.60.10 \
     -A "$assets" "$tmp/res.zip" -o "$tmp/game.apk"
 javac --release 11 -encoding UTF-8 -classpath "$platform" -d "$tmp/classes" "$src"/java/ru/vitok/fpv/*.java
 jar cf "$tmp/game.jar" -C "$tmp/classes" .
@@ -65,7 +65,7 @@ cat "$tmp/signature.txt"
 grep -Fq 'certificate SHA-256 digest: d1f4ea182b4e867c05ebeccd2e702987256937fcf0d4c31ff3f194d2b7909e6c' "$tmp/signature.txt"
 "$tools/zipalign" -c 4 "$tmp/signed.apk"
 "$tools/aapt2" dump badging "$tmp/signed.apk" > "$tmp/badging.txt"
-grep -F "package: name='ru.vitok.fpv' versionCode='85' versionName='0.60.6'" "$tmp/badging.txt"
+grep -F "package: name='ru.vitok.fpv' versionCode='89' versionName='0.60.10'" "$tmp/badging.txt"
 grep -F "application-label:'Дронск'" "$tmp/badging.txt"
 unzip -p "$tmp/signed.apk" assets/index.html | cmp - "$game"
 test "$(unzip -Z1 "$tmp/signed.apk" | grep '^assets/')" = 'assets/index.html'

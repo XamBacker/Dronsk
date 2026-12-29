@@ -10,8 +10,8 @@ android {
         applicationId = 'ru.vitok.fpv'
         minSdk = 26
         targetSdk = 36
-        versionCode = 85
-        versionName = '0.60.6'
+        versionCode = 89
+        versionName = '0.60.10'
     }
 
     compileOptions {

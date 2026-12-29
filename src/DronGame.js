@@ -376,6 +376,9 @@ function startPhase(mode){
  G.DrinDron?.flush();
  screen.classList.remove('cinematic');screen.classList.toggle('fpv',mode==='flight');
  Object.assign(run,{delivery:'',deliveryUntil:0,passage:null,exitFilm:null,atYard:false,heading:'',mode,t:0,speed:0,clip:null,replayWreck:null,flash:0,result:null,shot:0,jam:0,dwell:0,incoming:null,threat:0,lag:0,reply:null,replyStarted:false,counter:null,departReply:null,departure:null,safeUntil:0});
+ // The link is personal equipment. Re-check ownership at each launch,
+ // including after a loss or a repurchase. Never carry a cue across flights.
+ run.droneLink=mode==='flight'&&s.open.includes('sat')?{}:null;
  flightOSD.reset();hud.style.cursor='default';$('pauseGame').classList.remove('hide');
  run.cam.blast=null;run.cam.wrecks=null;run.playback=null;run.pop=null;run.falls=[];run.encounters=0;run.headRoll=0;run.elapsed=0;run.lookUp=0;
  DronVolley.reset(run);run.cam.roll=run.cam.grain=0;run.pilot=null;run.blasts.length=0;
@@ -935,6 +938,7 @@ function stepFlight(dt){
  if(r.reply&&!r.replyStarted){r.replyStarted=true;r.air.retaliate(r.reply,{...a,yaw:p.starts[r.yard].yaw})}
  if(r.t>=r.duration+1.65)return finish('Батарея разряжена','lost',false);
  const contact=r.motion.step(r,dt,tickTraffic,input.sensor());
+ if(r.droneLink&&!r.hunt&&!r.assault)RideCompass.track(r,s.objects);
  if(r.reply==='Вертолёт'){
   r.air.approach(a,r.t);
   if(r.t>=1.58)return finish('Вертолёт · ответный удар','wound');

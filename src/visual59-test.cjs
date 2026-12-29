@@ -25,6 +25,7 @@ for(let weapon=0;weapon<3;weapon++){
   assert.deepEqual(pixels(.5),a);assert.equal(gun.shaded,buffer);
   assert.equal(g.globalCompositeOperation,'source-over');
   original??=a;
+  if(n===1)assert.deepEqual(a,original,'Daylight must use the original weapon');
   let sum=0,count=0;
   for(let i=0;i<a.length;i+=4){
    assert(Math.abs(a[i+3]-original[i+3])<=1,'Weapon coverage changed');
@@ -41,7 +42,8 @@ for(let weapon=0;weapon<3;weapon++){
   return sum/count
  });
  const [base,day,sunset,dark,nv]=mean;
- assert(day<base*.85&&day>base*.55&&sunset<day*.85&&dark<sunset*.5&&dark>3);
+ assert.equal(day,base);
+ assert(sunset<day*.65&&sunset>day*.4&&dark<sunset*.5&&dark>3);
  assert(nv<base*.9&&nv>dark*2);
  cam.hour=13;cam.optic=0;cam.vr=false;
  const buffer=gun.shaded,p=pixels(0);assert.equal(buffer,gun.shaded);

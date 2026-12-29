@@ -66,6 +66,7 @@ function create(canvas,getRun,control){
    speed:r.speed/3.6,grain:Math.max(r.jam,r.cam.grain||0),balance:r.hunt?null:r.pack.credit,score:r.score,lookUp:r.lookUp||0,jam:r.jam,
    assault:!!r.assault,clock:r.hudTime,delivery:r.assault?
     ['Бой за переправы','За рекой','Последний рубеж','Дронск взят'][r.assault.phase]+'  ·  '+r.traffic.cars.filter(v=>!v.friendly).length:r.delivery,blink:r.total,sensor,stick:r.stick,underlay,clip:r.clip,elapsed:r.elapsed,shot:r.playback,gaze,hot,dwell,result:r.result};
+  if(r.droneLink&&s.phase==='flight')s.compass=G.RideCompass.flight(r,canvas.width/(vr?2:1)/canvas.height);
   layer.draw(s,rects(vr),replay?buttons:[])
  }
  return {reset,paint,tap,look,hot:()=>hot}

@@ -1,4 +1,4 @@
-/* Pickup HUD, one eye in CSS pixels. North is -Z in the city. */
+/* Shared pickup and DroneLink compass. North is -Z in the city. */
 (function(G){
 'use strict';
 const {PI,abs,min,max,cos,sin,atan2,hypot}=Math,deg=PI/180;
@@ -10,15 +10,49 @@ function bearing(camera,incoming){
  const heading=dx||dz?atan2(dx,dz):incoming.a;
  return Number.isFinite(heading)?wrap(heading-camera.yaw):null
 }
+// Horizontal field of the current eye. Scale ticks in degrees regardless
+// of pitch and body roll, for the pickup in CSS pixels and the FPV dial.
+function lens(a,aspect,span){
+ const half=Math.atan(Math.tan((a.fov||1.13)/2)*aspect)/deg;
+ const pixels=span/half;
+ return {center:wrap(a.yaw)/deg,half,pixels,step:pixels<1.6?10:5,span,labels}
+}
+const directions=['на севере','на востоке','на юге','на западе'];
+function track(r,objects){
+ const link=r.droneLink,a=r.cam;
+ // Use a live cargo vehicle, never the fixed coordinates of the repair site.
+ // Keep the first contact locked if two trucks pass one another.
+ let truck=null,best=Infinity;
+ for(const v of r.traffic.cars){
+  if(!v.cargo||v.friendly||!objects.some(o=>o.id===v.objectId&&o.delivery))continue;
+  if(v===link.truck){truck=v;break}
+  const d=(v.x-a.x)**2+(v.z-a.z)**2;
+  if(d<best){truck=v;best=d}
+ }
+ if(link.truck!==truck){
+  link.truck=truck;link.caption='';link.spoken=link.pending=null;link.at=-Infinity
+ }
+ if(!truck)return;
+ const dx=truck.x-a.x,dz=a.z-truck.z,now=r.total;
+ if(!dx&&!dz){link.caption='';return}
+ // The voice gives an absolute direction. Turning the camera moves only
+ // the pointer. Debounce crossings of the diagonals on the simulation clock.
+ const sector=(4+Math.round(atan2(dx,dz)*2/PI))%4;
+ if(sector!==link.pending){link.pending=sector;link.since=now}
+ if(now-link.at>=4.5||sector!==link.spoken)link.caption='';
+ if(sector===link.spoken||now-link.at<3||(link.spoken!=null&&now-link.since<.6))return;
+ link.spoken=sector;link.at=now;
+ link.caption='Командир: грузовик '+directions[sector]+'.'
+}
+function flight(r,aspect){
+ const {truck,caption}=r.droneLink,d=bearing(r.cam,truck);
+ return {...lens(r.cam,aspect,136),angle:d===null?null:d/deg,caption}
+}
 function draw(g,r,w,h,ty,k,aspect=w/h){
  const a=r.cam,mid=w*.5,compact=w<460;
  const u=max(.89,min(1.48,k*1.14)),span=min(w*(compact?.29:.247),355*u);
  const y=compact?ty+33*u:max(ty,24*u);
- // Show the horizontal field of the current lens. Tick spacing is linear
- // in degrees, independent of the pitch and body roll of the pickup.
- const half=Math.atan(Math.tan((a.fov||1.13)/2)*aspect)/deg;
- const center=wrap(a.yaw)/deg,pixels=span/half;
- const step=pixels<1.6?10:5;
+ const {center,half,pixels,step}=lens(a,aspect,span);
  const left=mid-span,right=mid+span;
  g.save();
  if(r.hudTime){
@@ -99,5 +133,5 @@ function draw(g,r,w,h,ty,k,aspect=w/h){
  }
  g.restore()
 }
-G.RideCompass={draw,bearing}
+G.RideCompass={draw,bearing,track,flight}
 })(globalThis);

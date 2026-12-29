@@ -87,7 +87,7 @@ function create(mapTarget){
   const blocked=[...eye.d.querySelectorAll('#mission button,.stats3,.mapCard p,.mapCard h2')].map(bounds).filter(Boolean);
   if(box)buttons.push(mapTarget(map,box,blocked))
  }
- function tick(eye,hour){
+ function tick(eye,hour,time){
   const min=Math.floor(nowMin);
   if(eye.minute!==min){
    eye.minute=min;
@@ -95,7 +95,7 @@ function create(mapTarget){
    const sun=eye.d.getElementById('smallSun');if(sun)sun.innerHTML=by('smallSun').innerHTML;
    Horizon.colorize(eye.sky,hour)
   }
-  Horizon.move(eye.sky,hour)
+  Horizon.move(eye.sky,hour,time)
  }
  function present(owner,r,buttons,hover,flat,offset,y,sc,w,h){
   if(broken||r==='calibrate'||r==='viewer'||r==='video'){if(host)dispose();return false}
@@ -120,7 +120,7 @@ function create(mapTarget){
     const transform='translate('+left+'px,'+top+'px) scale('+scale+')';
     if(eye.transform!==transform)eye.frame.style.transform=eye.transform=transform;
     if(dirty)render(eye,r,flat);
-    if(sky)tick(eye,hour);
+    if(sky)tick(eye,hour,time);
     if(moved){
      eye.focus?.classList.remove('vrFocus');eye.focus=null;
      if(hover)for(const [el,a] of eye.actions)if(a.id===hover){eye.focus=el;el.classList.add('vrFocus');break}

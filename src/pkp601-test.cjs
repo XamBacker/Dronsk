@@ -40,11 +40,11 @@ for(const [w,h,eye,optic] of [[960,540,0,0],[480,540,-.5,1],[480,540,.5,1]]){
  const r=empty(3),c=create(w,h).getContext('2d'),t=.04;
  r.cam={...cam,vr:!!eye,optic};r.ready=1;
  const frame=()=>{c.clearRect(0,0,w,h);v.draw(c,r,w,h,1,eye);return c.getImageData(0,0,w,h).data};
- const scales=[];
+ const scales=[],layer=optic?'shaded':'img';
  const draw=c.drawImage.bind(c);
  c.drawImage=(img,...args)=>{
-  if(img===gun.shaded||img===gun.magazine.shaded){
-   const tr=c.getTransform(),span=img===gun.shaded?gun.extent:gun.magazine.span;
+  if(img===gun[layer]||img===gun.magazine[layer]){
+   const tr=c.getTransform(),span=img===gun[layer]?gun.extent:gun.magazine.span;
    scales.push(Math.hypot(tr.a,tr.b)*args[2]/(span*Math.min(w*.96,h)))
   }
   draw(img,...args)
