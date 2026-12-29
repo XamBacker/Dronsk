@@ -26,7 +26,6 @@ key.properties
 .gradle/
 
 # Reproducible outputs and local QA runs
-/Dronsk.html
 /src/Dronsk.html
 /src/road-layout.jpg
 /src/android/build/
